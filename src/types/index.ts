@@ -2,6 +2,11 @@
 // Central content-model types. Adding content = appending to src/data/*.ts,
 // never touching component code.
 
+// ─── Projects ────────────────────────────────────────────────────────────────
+
+/** v2: category for the filter bar on /projects */
+export type ProjectCategory = "work" | "personal" | "vibe-coded";
+
 export interface Project {
   /** URL-safe unique identifier, used as the [slug] route param */
   slug: string;
@@ -13,7 +18,7 @@ export interface Project {
   date: string;
   /** One-sentence pitch shown in the card and project list */
   description: string;
-  /** Full description shown on the /projects/[slug] detail page (markdown-safe plain text or JSX string) */
+  /** Full description shown on the /projects/[slug] detail page */
   longDescription?: string;
   /** Tech-stack labels rendered as Chips */
   stack: string[];
@@ -23,45 +28,84 @@ export interface Project {
   repoUrl?: string;
   /** Path relative to /public, e.g. "/images/projects/expense-tracker.png" */
   image?: string;
-  /** If true, card gets a "featured" highlight treatment */
+  /** If true, card gets a "featured" highlight treatment on the home page teaser */
   featured?: boolean;
+  /** v2: drives the filter bar on /projects — "work" | "personal" | "vibe-coded" */
+  category?: ProjectCategory;
 }
 
-export interface FreelanceItem {
-  /** Display title */
+// ─── Experience ───────────────────────────────────────────────────────────────
+
+/** v2: one taxonomy covering all experience types — shown with a filter bar */
+export type ExperienceCategory = "tech" | "business" | "event" | "volunteer";
+
+export interface Experience {
+  category: ExperienceCategory;
+  /** Job title, role name, or position */
+  role: string;
+  /** Company, organisation, or context (e.g. "Self-employed") */
+  org: string;
+  /** Date range, e.g. "2021–2023" or "2024" */
+  period: string;
+  /** One line always shown — the pitch */
+  summary: string;
+  /** Optional extra detail, revealed on expand — fill in once you have real content */
+  details?: string;
+}
+
+// ─── Freelance / Showcase (hidden route) ─────────────────────────────────────
+
+/** v2: used by freelanceWork.ts — renamed from FreelanceItem for clarity */
+export interface FreelanceWork {
   title: string;
   /** "Shopify" | "WordPress" | "Webflow" | etc. — shown as a badge */
   platform: string;
-  /** One or two sentence description of the work */
   description: string;
-  /** URL to the live site (optional — some clients prefer no link) */
+  /** URL to the live site — preferred non-optional for the showcase */
   liveUrl?: string;
-  /** Path relative to /public */
   image?: string;
-  /** Year or range, e.g. "2024" or "2023–2024" */
   year?: string;
 }
+
+/** Backward-compat alias — existing ShowcaseCard still imports FreelanceItem */
+export type FreelanceItem = FreelanceWork;
+
+/** v2: a single service offered by the freelance team */
+export interface FreelanceService {
+  name: string;
+  description: string;
+}
+
+/** v2: a member of the freelance team shown in the Team intro grid */
+export interface TeamMember {
+  name: string;
+  /** Shown under the name, e.g. "Shopify Developer", "Design" */
+  role: string;
+  /** Path relative to /public — shows initials fallback if absent */
+  avatar?: string;
+}
+
+// ─── Profile ─────────────────────────────────────────────────────────────────
 
 export interface SocialLinks {
   github?: string;
   linkedin?: string;
   twitter?: string;
   email?: string;
+  phone?: string;
+  whatsapp?: string;
 }
 
 export interface Profile {
   name: string;
-  /** One-line role shown in meta tags and footer */
   role: string;
-  /** Drives the hero status line: "open to work" | "employed" | "freelancing" */
   status: string;
-  /** City/region shown in the status line */
   location: string;
-  /** 2–3 sentence bio for the About section */
+  /** Short 1-2 sentence pitch for the hero section */
+  heroIntro?: string;
+  /** Full multi-paragraph bio for the About section */
   bio: string;
-  /** Flat list of skill labels rendered as Chips */
   skills: string[];
   socials: SocialLinks;
-  /** Optional: path to downloadable resume PDF in /public */
   resumeUrl?: string;
 }

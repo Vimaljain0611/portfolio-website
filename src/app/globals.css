@@ -1,27 +1,223 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap");
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* ─── Design Tokens ──────────────────────────────────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ink: #0f1417;
+  --ink-soft: #1a2128;
+  --paper: #f6f4ef;
+  --paper-dark: #e8e4dc;
+  --signal: #3ddc97;
+  --muted: #6c7680;
+
+  /* Font families */
+  --font-inter: "Inter", system-ui, sans-serif;
+  --font-fraunces: "Fraunces", Georgia, serif;
+  --font-jetbrains-mono: "JetBrains Mono", "Menlo", "Courier New", monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Light Mode theme override — curated warm paper & emerald signal palette */
+.light {
+  --ink: #f8f7f4;
+  --ink-soft: #efece6;
+  --paper: #111619;
+  --paper-dark: #2d353c;
+  --signal: #059669;
+  --muted: #525e69;
+}
+
+/* ─── Base Reset ─────────────────────────────────────────────────────────── */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--ink);
+    color: var(--paper);
+    font-family: var(--font-inter);
+    line-height: 1.65;
+  }
+
+  /* ─── prefers-reduced-motion: disable ALL animations/transitions ──────── */
+  /* Framer Motion also reads this flag natively via useReducedMotion().     */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-fraunces);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  ::selection {
+    background-color: var(--signal);
+    color: var(--ink);
   }
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-}
-
+/* ─── Keyframe Animations ────────────────────────────────────────────────── */
 @layer utilities {
-  .text-balance {
-    text-wrap: balance;
+  @keyframes fade-rise {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
+
+  /* Status dot: opacity 0.6→1, 2.5s ease-in-out loop, no scale — spec §7 */
+  @keyframes pulse-dot {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.6;
+    }
+  }
+
+  @keyframes blink-cursor {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0;
+    }
+  }
+
+  /* CSS-only typewriter: clips text width 0 → 100% via steps()
+     Step count ≈ character count for clean tick-by-tick reveal.
+     Zero JS, zero hydration cost. */
+  @keyframes typewriter {
+    from {
+      width: 0;
+    }
+    to {
+      width: 100%;
+    }
+  }
+
+  /* ── Hero: typewriter line ──────────────────────────────────────────────── */
+  .typewriter-line {
+    display: inline-block;
+    overflow: hidden;
+    white-space: nowrap;
+    animation: typewriter 2.6s steps(52, end) 0.4s both;
+  }
+
+  /* Permanently blinking underscore cursor — stays after typewriter completes */
+  .typewriter-cursor::after {
+    content: "_";
+    color: var(--signal);
+    animation: blink-cursor 1s step-end infinite;
+    margin-left: 2px;
+  }
+
+  /* Staggered status pills — each fades in after the typewriter */
+  .status-pill {
+    animation: fade-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* ── Status dot pulse: 2.5s, opacity 0.6→1, no scale (spec §7) ─────────── */
+  .pulse-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--signal);
+    animation: pulse-dot 2.5s ease-in-out infinite;
+    flex-shrink: 0;
+  }
+
+  /* Hero section entrance */
+  .hero-enter {
+    animation: fade-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* ── Card hover-lift (spec §4): translateY(-4px) + border shifts in TSX ── */
+  .card-hover {
+    transition:
+      transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.2s ease-out,
+      box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      0 8px 32px rgba(61, 220, 151, 0.08),
+      0 4px 16px rgba(15, 20, 23, 0.3);
+  }
+
+  /* ── Link underline draw (spec §6): scaleX 0→1 from left on hover ──────── */
+  /* Apply .link-underline to any <a> or <button> where this effect is wanted  */
+  .link-underline {
+    position: relative;
+  }
+
+  .link-underline::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.2s ease-out;
+  }
+
+  .link-underline:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+/* ─── Scrollbar (cosmetic, Chrome/Edge) ──────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--ink);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--ink-soft);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
 }
