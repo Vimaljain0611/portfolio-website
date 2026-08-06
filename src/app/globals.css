@@ -83,6 +83,41 @@
     background-color: var(--signal);
     color: var(--ink);
   }
+
+  /* Input & Autofill styling for dark/light themes */
+  input,
+  textarea {
+    background-color: var(--ink-soft) !important;
+    color: var(--paper) !important;
+  }
+
+  .light input,
+  .light textarea {
+    background-color: #ffffff !important;
+    color: #111619 !important;
+  }
+
+  /* WebKit Autofill text visibility fix */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  textarea:-webkit-autofill,
+  textarea:-webkit-autofill:hover,
+  textarea:-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--paper) !important;
+    -webkit-box-shadow: 0 0 0px 1000px var(--ink-soft) inset !important;
+    transition: background-color 5000s ease-in-out 0s;
+  }
+
+  .light input:-webkit-autofill,
+  .light input:-webkit-autofill:hover,
+  .light input:-webkit-autofill:focus,
+  .light textarea:-webkit-autofill,
+  .light textarea:-webkit-autofill:hover,
+  .light textarea:-webkit-autofill:focus {
+    -webkit-text-fill-color: #111619 !important;
+    -webkit-box-shadow: 0 0 0px 1000px #ffffff inset !important;
+  }
 }
 
 /* ─── Keyframe Animations ────────────────────────────────────────────────── */

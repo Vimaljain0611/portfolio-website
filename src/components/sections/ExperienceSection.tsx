@@ -9,6 +9,8 @@ import { Container } from "@/components/layout/Container";
 import { FilterChips } from "@/components/ui/FilterChips";
 import type { Experience, ExperienceCategory } from "@/types";
 
+import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
+
 const CATEGORY_LABELS: Record<ExperienceCategory | "all", string> = {
   all: "All",
   tech: "Tech",
@@ -54,55 +56,57 @@ export function ExperienceSection({
 
 
   return (
-    <section id="experience" className="py-20 border-t border-ink-soft/40">
+    <section id="experience" className="py-12 sm:py-16 border-t border-ink-soft/40">
       <Container>
-        <div className="grid md:grid-cols-[1fr_2fr] gap-12 items-start">
-          {/* Section label + heading */}
-          <div className="md:sticky md:top-20">
-            <span className="font-mono text-[11px] text-muted/60 tracking-widest uppercase block mb-2">
-              {sectionLabel}
-            </span>
-            <h2 className="font-display text-3xl sm:text-4xl text-paper font-semibold leading-tight">
-              Experience
-            </h2>
-            <p className="font-mono text-[11px] text-muted mt-3 leading-relaxed max-w-[18ch]">
-              Beyond tech — repair, retail, and event work that shaped how I work.
-            </p>
-          </div>
-
-          {/* Filter + list */}
-          <div>
-            <FilterChips
-              options={FILTER_OPTIONS}
-              defaultValue="all"
-              onChange={setActiveFilter}
-              className="mb-8"
-            />
-
-            {filtered.length === 0 ? (
-              <p className="font-mono text-xs text-muted">
-                No entries in this category yet.
+        <RevealOnScroll>
+          <div className="grid md:grid-cols-[1fr_2fr] gap-12 items-start">
+            {/* Sticky Section label + heading */}
+            <div className="md:sticky md:top-24 self-start">
+              <span className="font-mono text-[11px] text-muted/60 tracking-widest uppercase block mb-2">
+                {sectionLabel}
+              </span>
+              <h2 className="font-display text-3xl sm:text-4xl text-paper font-semibold leading-tight">
+                Experience
+              </h2>
+              <p className="font-mono text-[11px] text-muted mt-3 leading-relaxed max-w-[18ch]">
+                Beyond tech — repair, retail, and event work that shaped how I work.
               </p>
-            ) : (
-              <ul className="divide-y divide-ink-soft/40">
-                <AnimatePresence mode="popLayout" initial={false}>
-                  {filtered.map((entry, i) => (
-                    <motion.li
-                      key={`${entry.category}-${entry.org}-${entry.role}`}
-                      layout
-                      initial={{ opacity: 0, y: shouldReduce ? 0 : 6 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0 }}
-                      transition={entryTransition(i)}
-                    >
-                      <ExperienceRow entry={entry} />
-                    </motion.li>
-                  ))}
-                </AnimatePresence>
-              </ul>
-            )}
+            </div>
+
+            {/* Filter + list */}
+            <div>
+              <FilterChips
+                options={FILTER_OPTIONS}
+                defaultValue="all"
+                onChange={setActiveFilter}
+                className="mb-8"
+              />
+
+              {filtered.length === 0 ? (
+                <p className="font-mono text-xs text-muted">
+                  No entries in this category yet.
+                </p>
+              ) : (
+                <ul className="divide-y divide-ink-soft/40">
+                  <AnimatePresence mode="popLayout" initial={false}>
+                    {filtered.map((entry, i) => (
+                      <motion.li
+                        key={`${entry.category}-${entry.org}-${entry.role}`}
+                        layout
+                        initial={{ opacity: 0, y: shouldReduce ? 0 : 6 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0 }}
+                        transition={entryTransition(i)}
+                      >
+                        <ExperienceRow entry={entry} />
+                      </motion.li>
+                    ))}
+                  </AnimatePresence>
+                </ul>
+              )}
+            </div>
           </div>
-        </div>
+        </RevealOnScroll>
       </Container>
     </section>
   );

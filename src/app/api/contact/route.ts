@@ -1,7 +1,6 @@
 // src/app/api/contact/route.ts
-// Secure API endpoint for contact form submissions.
-// Forwards the submission with a secret verification token to your Firebase Serverless Function
-// (or directly to Brevo if BREVO_API_KEY is present on the server).
+// Optimized Next.js Serverless API route for portfolio contact submissions.
+// Forwards validated submissions to your Firebase Cloud Function with secret verification token.
 
 import { NextRequest, NextResponse } from "next/server";
 
@@ -22,31 +21,31 @@ export async function POST(req: NextRequest) {
     body = await req.json();
   } catch {
     return NextResponse.json(
-      { error: "Invalid request body." },
+      { error: "Invalid request payload." },
       { status: 400 }
     );
   }
 
   const { name, email, message } = body;
 
-  // Basic validation
+  // Validation
   if (!name?.trim() || !email?.trim() || !message?.trim()) {
     return NextResponse.json(
-      { error: "Name, email, and message are required." },
+      { error: "Name, email, and message are required fields." },
       { status: 400 }
     );
   }
 
   if (!isValidEmail(email)) {
     return NextResponse.json(
-      { error: "Please provide a valid email address." },
+      { error: "Please enter a valid email address." },
       { status: 400 }
     );
   }
 
   if (message.trim().length < 10) {
     return NextResponse.json(
-      { error: "Message is too short." },
+      { error: "Message must be at least 10 characters long." },
       { status: 400 }
     );
   }
@@ -56,7 +55,7 @@ export async function POST(req: NextRequest) {
   const brevoApiKey = process.env.BREVO_API_KEY;
   const adminEmail = process.env.CONTACT_EMAIL || "jvimal858@gmail.com";
 
-  // ── 1. If Firebase Function URL is configured, forward with secret token ─────
+  // 1. Forward to Firebase Serverless Cloud Function
   if (firebaseFunctionUrl) {
     try {
       const res = await fetch(firebaseFunctionUrl, {
@@ -70,21 +69,21 @@ export async function POST(req: NextRequest) {
 
       if (!res.ok) {
         const errJson = await res.json().catch(() => ({}));
-        console.error("[Firebase Function Contact Error]", errJson);
-        throw new Error(errJson.error ?? "Firebase Function execution failed");
+        console.error("[Firebase Function Error]", errJson);
+        throw new Error(errJson.error ?? "Firebase Cloud Function execution failed");
       }
 
       return NextResponse.json({ ok: true });
     } catch (err) {
       console.error("[contact] Forwarding to Firebase Function failed:", err);
       return NextResponse.json(
-        { error: "Failed to send message via Firebase Function. Please try again later." },
+        { error: "Failed to send message via Firebase service. Please try again later." },
         { status: 500 }
       );
     }
   }
 
-  // ── 2. Direct Brevo API fallback (if BREVO_API_KEY is configured on site) ────
+  // 2. Direct Brevo API fallback (if BREVO_API_KEY is configured directly on Vercel)
   if (brevoApiKey) {
     try {
       const adminMailPayload = {
@@ -156,7 +155,7 @@ export async function POST(req: NextRequest) {
 
       return NextResponse.json({ ok: true });
     } catch (err) {
-      console.error("[contact] Brevo email dispatch failed:", err);
+      console.error("[contact] Brevo direct dispatch failed:", err);
       return NextResponse.json(
         { error: "Failed to send message via email service. Please try again later." },
         { status: 500 }
@@ -164,9 +163,9 @@ export async function POST(req: NextRequest) {
     }
   }
 
-  // ── 3. Dev Mode Fallback (when neither Firebase URL nor Brevo key is set) ─────
-  console.log("[contact] Dev mode — No Firebase URL / Brevo key set. Would dispatch 2 emails:");
-  console.log("--> Mail 1 (Admin notification to " + adminEmail + "):", { from: email, name, message });
+  // 3. Local Development console log mode
+  console.log("[contact] Dev mode — No Firebase URL or Brevo API key configured. Would send 2 emails:");
+  console.log("--> Mail 1 (Admin to " + adminEmail + "):", { from: email, name, message });
   console.log("--> Mail 2 (Auto-confirmation to " + email + "):", { to: email, name });
 
   return NextResponse.json({ ok: true });
