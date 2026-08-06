@@ -1,7 +1,7 @@
 // src/components/sections/StatusLine.tsx
 // ─────────────────────────────────────────────────────────────────────────────
 // Hero section featuring typewriter status line, social pills, intro bio,
-// and a high-impact 2-column layout with Tech Stack SVG badges.
+// and a 100% responsive 2-column layout with Tech Stack SVG badges.
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { profile } from "@/data/profile";
@@ -28,11 +28,11 @@ interface StatusPillProps {
 function StatusPill({ label, value, delay }: StatusPillProps) {
   return (
     <span
-      className="status-pill font-mono text-[11px] inline-flex items-center gap-1.5 border border-ink-soft/80 rounded px-2.5 py-1 text-muted"
+      className="status-pill font-mono text-[11px] inline-flex items-center gap-1.5 border border-ink-soft/80 rounded px-2.5 py-1 text-muted max-w-full truncate"
       style={{ animationDelay: delay }}
     >
-      <span className="text-muted/60">{label}:</span>
-      <span className="text-paper">{value}</span>
+      <span className="text-muted/60 shrink-0">{label}:</span>
+      <span className="text-paper truncate">{value}</span>
     </span>
   );
 }
@@ -46,7 +46,7 @@ function TechStackCard() {
       bgColor: "bg-[#61DAFB]/10",
       borderColor: "border-[#61DAFB]/30",
       svg: (
-        <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <svg className="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
           <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(30 12 12)" />
           <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(90 12 12)" />
           <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(150 12 12)" />
@@ -61,7 +61,7 @@ function TechStackCard() {
       bgColor: "bg-[#5FA04E]/10",
       borderColor: "border-[#5FA04E]/30",
       svg: (
-        <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+        <svg className="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="currentColor">
           <path d="M12 2L3 7v10l9 5 9-5V7l-9-5zm0 2.3L18.7 8 12 11.7 5.3 8 12 4.3zM5 9.3l6 3.3v6.7l-6-3.3V9.3zm14 6.7l-6 3.3v-6.7l6-3.3v6.7z" />
         </svg>
       ),
@@ -73,7 +73,7 @@ function TechStackCard() {
       bgColor: "bg-[#47A248]/10",
       borderColor: "border-[#47A248]/30",
       svg: (
-        <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+        <svg className="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="currentColor">
           <path d="M12 2C11.5 5 8 9 8 14c0 3.3 2.7 6 6 6s6-2.7 6-6c0-5-3.5-9-4-12-1 3-2 5-4 0z" />
         </svg>
       ),
@@ -85,7 +85,7 @@ function TechStackCard() {
       bgColor: "bg-[#3178C6]/10",
       borderColor: "border-[#3178C6]/30",
       svg: (
-        <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+        <svg className="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="currentColor">
           <path d="M1.5 1.5h21v21h-21v-21zm10.2 13.5c.3.9 1.1 1.5 2.3 1.5 1.3 0 2.2-.6 2.2-1.6 0-2.3-6.1-1.3-6.1-5.7 0-2.3 1.9-3.9 4.8-3.9 2.5 0 4.1 1.2 4.6 2.8h-2.3c-.3-.8-1-1.2-2.3-1.2-1.3 0-2.1.6-2.1 1.5 0 2.1 6.1 1.2 6.1 5.6 0 2.6-2.1 4.1-5.1 4.1-2.9 0-4.6-1.4-5.1-3.1h3zM6.5 8.7h5.1v2.1H9.1v7.9H6.5v-7.9H4v-2.1h2.5z" />
         </svg>
       ),
@@ -97,7 +97,7 @@ function TechStackCard() {
       bgColor: "bg-paper/10",
       borderColor: "border-paper/30",
       svg: (
-        <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+        <svg className="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="currentColor">
           <path d="M12 0C5.37 0 0 5.37 0 12s5.37 12 12 12 12-5.37 12-12S18.63 0 12 0zm5.72 17.72L12.5 10.5v7.22h-1.8V6.28h1.8l5.22 7.22V6.28h1.8v11.44h-1.8zM6.28 6.28h1.8v11.44h-1.8V6.28z" />
         </svg>
       ),
@@ -109,7 +109,7 @@ function TechStackCard() {
       bgColor: "bg-signal/10",
       borderColor: "border-signal/30",
       svg: (
-        <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <svg className="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
           <path d="M12 2v4m0 12v4M2 12h4m12 0h4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83" />
           <circle cx="12" cy="12" r="3" fill="currentColor" />
         </svg>
@@ -118,7 +118,7 @@ function TechStackCard() {
   ];
 
   return (
-    <div className="bg-ink-soft/40 border border-ink-soft/80 rounded-xl p-5 sm:p-6 relative overflow-hidden backdrop-blur-sm shadow-xl">
+    <div className="bg-ink-soft/40 border border-ink-soft/80 rounded-xl p-4 sm:p-6 relative overflow-hidden backdrop-blur-sm shadow-xl">
       <div className="flex items-center justify-between border-b border-ink-soft/60 pb-3 mb-4">
         <div className="flex items-center gap-2">
           <span className="w-2.5 h-2.5 rounded-full bg-red-500/80 inline-block" />
@@ -130,15 +130,15 @@ function TechStackCard() {
         </span>
       </div>
 
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-2.5">
+      <div className="grid grid-cols-2 gap-2 sm:gap-3">
         {techLogos.map((item) => (
           <div
             key={item.name}
-            className={`p-2.5 rounded-lg border ${item.borderColor} ${item.bgColor} transition-all duration-200 hover:scale-[1.02] flex items-center gap-2.5`}
+            className={`p-2 sm:p-3 rounded-lg border ${item.borderColor} ${item.bgColor} transition-all duration-200 hover:scale-[1.02] flex items-center gap-2 sm:gap-3`}
           >
             <div className={`${item.color} shrink-0`}>{item.svg}</div>
             <div className="min-w-0">
-              <div className="font-mono text-xs font-medium text-paper truncate">
+              <div className="font-mono text-[11px] sm:text-xs font-medium text-paper truncate">
                 {item.name}
               </div>
               <div className="font-mono text-[9px] text-muted/70 truncate">
@@ -149,7 +149,7 @@ function TechStackCard() {
         ))}
       </div>
 
-      <div className="mt-4 pt-3 border-t border-ink-soft/60 flex items-center justify-between text-[11px] font-mono text-muted/70">
+      <div className="mt-4 pt-3 border-t border-ink-soft/60 flex items-center justify-between text-[10px] sm:text-[11px] font-mono text-muted/70">
         <span>5+ Yrs Full-Stack Exp</span>
         <span className="text-signal font-medium">MERN + AI Ready</span>
       </div>
@@ -165,24 +165,24 @@ export function StatusLine() {
   return (
     <section
       id="hero"
-      className="hero-enter pt-14 pb-12 sm:pt-20 sm:pb-16 overflow-hidden"
+      className="hero-enter pt-10 pb-10 sm:pt-20 sm:pb-16 overflow-hidden"
       aria-label="Status and introduction"
     >
       <Container>
-        <div className="grid lg:grid-cols-[1.3fr_1fr] gap-10 lg:gap-12 items-center">
+        <div className="grid lg:grid-cols-[1.3fr_1fr] gap-8 lg:gap-12 items-center">
           {/* ── Left Column: Intro & Status ── */}
-          <div>
+          <div className="min-w-0">
             {/* Terminal prompt line */}
             <div className="mb-2">
-              <span className="font-mono text-xs text-muted/60 tracking-widest uppercase">
+              <span className="font-mono text-[10px] sm:text-xs text-muted/60 tracking-widest uppercase">
                 build log / latest status
               </span>
             </div>
 
             {/* Typewriter headline */}
-            <div className="flex items-baseline gap-0 mb-4 overflow-hidden">
+            <div className="flex items-baseline gap-0 mb-4 max-w-full overflow-x-auto no-scrollbar">
               <span
-                className="typewriter-line typewriter-cursor font-mono text-xl sm:text-2xl md:text-3xl text-paper leading-tight"
+                className="typewriter-line typewriter-cursor font-mono text-lg sm:text-2xl md:text-3xl text-paper leading-tight"
                 style={{ animationTimingFunction: `steps(${typewriterText.length}, end)` }}
                 aria-label={typewriterText}
               >
@@ -192,7 +192,7 @@ export function StatusLine() {
 
             {/* Live status readout */}
             <div
-              className="flex items-center gap-2 font-mono text-sm mb-6"
+              className="flex items-center gap-2 font-mono text-xs sm:text-sm mb-5"
               aria-live="polite"
             >
               <span className="pulse-dot" aria-hidden="true" />
@@ -227,13 +227,13 @@ export function StatusLine() {
             </div>
 
             {/* Bio excerpt */}
-            <p className="font-sans text-muted max-w-xl text-sm sm:text-base leading-relaxed border-l-2 border-signal/30 pl-4">
+            <p className="font-sans text-muted max-w-xl text-sm sm:text-base leading-relaxed border-l-2 border-signal/30 pl-3 sm:pl-4">
               {profile.heroIntro ?? `${profile.bio.split(".")[0]}.`}
             </p>
           </div>
 
           {/* ── Right Column: Tech Stack SVG Cards ── */}
-          <div className="mt-4 lg:mt-0">
+          <div className="mt-2 lg:mt-0">
             <TechStackCard />
           </div>
         </div>

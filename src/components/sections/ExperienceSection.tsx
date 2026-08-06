@@ -117,18 +117,20 @@ function ExperienceRow({ entry }: { entry: Experience }) {
 
   return (
     <div className="py-4 group">
-      {/* One-line summary row */}
-      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <span
-          className={`font-mono text-[10px] border px-1.5 py-0.5 rounded shrink-0 ${accentClass}`}
-        >
-          {entry.category}
-        </span>
-        <span className="font-mono text-sm text-paper">
-          {entry.role}
-          <span className="text-muted"> · {entry.org}</span>
-        </span>
-        <span className="font-mono text-[11px] text-muted/60 ml-auto shrink-0">
+      {/* One-line summary row — responsive layout for mobile */}
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+        <div className="flex flex-wrap items-baseline gap-2 min-w-0">
+          <span
+            className={`font-mono text-[10px] border px-1.5 py-0.5 rounded shrink-0 ${accentClass}`}
+          >
+            {entry.category}
+          </span>
+          <span className="font-mono text-xs sm:text-sm text-paper">
+            {entry.role}
+            <span className="text-muted"> · {entry.org}</span>
+          </span>
+        </div>
+        <span className="font-mono text-[10px] sm:text-[11px] text-muted/60 shrink-0">
           {entry.period}
         </span>
       </div>
