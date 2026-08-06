@@ -59,8 +59,10 @@ const themeScript = `
   (function() {
     try {
       var saved = localStorage.getItem('theme');
-      if (saved === 'light' || (!saved && window.matchMedia('(prefers-color-scheme: light)').matches)) {
+      if (saved === 'light') {
         document.documentElement.classList.add('light');
+      } else {
+        document.documentElement.classList.remove('light');
       }
     } catch (e) {}
   })();

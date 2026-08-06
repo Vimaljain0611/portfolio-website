@@ -9,8 +9,14 @@ export function ThemeToggle() {
 
   useEffect(() => {
     setMounted(true);
-    const isLight = document.documentElement.classList.contains("light");
-    setTheme(isLight ? "light" : "dark");
+    const saved = localStorage.getItem("theme");
+    if (saved === "light") {
+      setTheme("light");
+      document.documentElement.classList.add("light");
+    } else {
+      setTheme("dark");
+      document.documentElement.classList.remove("light");
+    }
   }, []);
 
   function toggleTheme() {
