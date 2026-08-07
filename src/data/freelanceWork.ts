@@ -38,7 +38,7 @@ export const freelanceWork: FreelanceItem[] = [
     title: "Restaurant Chain Landing Pages",
     platform: "WordPress",
     description:
-      "Multisite WordPress setup for a QSR chain — eight location pages sharing a base theme with per-location menu overrides and Google Maps integration.",
+      "Multisite WordPress setup for a QSR chain, eight location pages sharing a base theme with per-location menu overrides and Google Maps integration.",
     image: "/images/freelance/restaurant.png",
     year: "2023–2024",
   },

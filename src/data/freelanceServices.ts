@@ -10,7 +10,7 @@ export const freelanceServices: FreelanceService[] = [
   {
     name: "Shopify Store Setup",
     description:
-      "Full store build from scratch — theme, collections, product pages, checkout optimisation, and app integrations.",
+      "Full store build from scratch theme, collections, product pages, checkout optimisation, and app integrations.",
   },
   {
     name: "Shopify Theme Customisation",
@@ -20,7 +20,7 @@ export const freelanceServices: FreelanceService[] = [
   {
     name: "WordPress Custom Theme",
     description:
-      "Purpose-built WordPress themes with ACF-powered content management — no page-builder lock-in.",
+      "Purpose-built WordPress themes with ACF-powered content management, no page-builder lock-in.",
   },
   {
     name: "WordPress Plugin & Integration",
