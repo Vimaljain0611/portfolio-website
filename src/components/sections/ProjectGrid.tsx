@@ -25,19 +25,19 @@ export function ProjectGrid({ projects, featuredOnly = false }: ProjectGridProps
             {/* Sticky Section header */}
             <div className="md:sticky md:top-24 self-start">
               <span className="font-mono text-[11px] text-muted/60 tracking-widest uppercase block mb-2">
-                section.04
+                Section.04
               </span>
               <h2 className="font-display text-3xl sm:text-4xl text-paper font-semibold leading-tight">
                 Projects
               </h2>
               <p className="font-mono text-xs text-muted mt-3 mb-6">
-                Featured work &amp; side builds
+                Featured Work &amp; Side Builds
               </p>
               <Link
                 href="/projects"
                 className="font-mono text-xs border border-paper/20 text-paper px-3.5 py-1.5 rounded hover:bg-ink-soft inline-flex items-center gap-1 transition-colors duration-200"
               >
-                view all projects →
+                View All Projects →
               </Link>
             </div>
 

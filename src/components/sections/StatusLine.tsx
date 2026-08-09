@@ -8,14 +8,20 @@ import { profile } from "@/data/profile";
 import { Container } from "@/components/layout/Container";
 
 const statusLabel: Record<string, string> = {
+  "Open to Work": "open_to_work",
   "open to work": "open_to_work",
+  Employed: "employed",
   employed: "employed",
+  Freelancing: "freelancing",
   freelancing: "freelancing",
 };
 
 const statusColor: Record<string, string> = {
+  "Open to Work": "text-signal",
   "open to work": "text-signal",
+  Employed: "text-paper",
   employed: "text-paper",
+  Freelancing: "text-signal/70",
   freelancing: "text-signal/70",
 };
 
@@ -175,7 +181,7 @@ export function StatusLine() {
             {/* Terminal prompt line */}
             <div className="mb-2">
               <span className="font-mono text-[10px] sm:text-xs text-muted/60 tracking-widest uppercase">
-                build log / latest status
+                Build Log / Latest Status
               </span>
             </div>
 
@@ -205,21 +211,21 @@ export function StatusLine() {
             <div className="flex flex-wrap gap-2 mb-6">
               {profile.socials.github && (
                 <StatusPill
-                  label="github"
+                  label="GitHub"
                   value={profile.socials.github.replace("https://github.com/", "@")}
                   delay="2.8s"
                 />
               )}
               {profile.socials.linkedin && (
                 <StatusPill
-                  label="linkedin"
+                  label="LinkedIn"
                   value="in/vimal-jain-dev"
                   delay="3.0s"
                 />
               )}
               {profile.socials.email && (
                 <StatusPill
-                  label="email"
+                  label="Email"
                   value={profile.socials.email}
                   delay="3.2s"
                 />

@@ -28,7 +28,7 @@ export function Footer() {
                   rel="noopener noreferrer"
                   className="link-underline font-mono text-xs text-muted hover:text-paper transition-colors duration-200"
                 >
-                  github
+                  GitHub
                 </a>
               </li>
             )}
@@ -40,7 +40,7 @@ export function Footer() {
                   rel="noopener noreferrer"
                   className="link-underline font-mono text-xs text-muted hover:text-paper transition-colors duration-200"
                 >
-                  linkedin
+                  LinkedIn
                 </a>
               </li>
             )}
@@ -50,7 +50,7 @@ export function Footer() {
                   href={`mailto:${profile.socials.email}`}
                   className="link-underline font-mono text-xs text-muted hover:text-paper transition-colors duration-200"
                 >
-                  email
+                  Email
                 </a>
               </li>
             )}
@@ -59,7 +59,7 @@ export function Footer() {
 
         {/* Built-with note */}
         <p className="font-mono text-xs text-muted/50 hidden sm:block">
-          built with Next.js + Tailwind
+          Built with Next.js + Tailwind
         </p>
       </Container>
     </footer>

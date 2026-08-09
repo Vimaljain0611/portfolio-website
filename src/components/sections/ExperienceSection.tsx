@@ -37,7 +37,7 @@ interface ExperienceSectionProps {
 
 export function ExperienceSection({
   entries,
-  sectionLabel = "section.03",
+  sectionLabel = "Section.03",
 }: ExperienceSectionProps) {
   const [activeFilter, setActiveFilter] = useState<string>("all");
   const shouldReduce = useReducedMotion();
@@ -123,7 +123,7 @@ function ExperienceRow({ entry }: { entry: Experience }) {
           <span
             className={`font-mono text-[10px] border px-1.5 py-0.5 rounded shrink-0 ${accentClass}`}
           >
-            {entry.category}
+            {entry.category.charAt(0).toUpperCase() + entry.category.slice(1)}
           </span>
           <span className="font-mono text-xs sm:text-sm text-paper">
             {entry.role}
@@ -144,8 +144,8 @@ function ExperienceRow({ entry }: { entry: Experience }) {
       {entry.details && (
         <details className="mt-2 group/details">
           <summary className="font-mono text-[11px] text-muted/60 hover:text-signal cursor-pointer list-none flex items-center gap-1 w-fit transition-colors duration-150">
-            <span className="group-open/details:hidden">+ more</span>
-            <span className="hidden group-open/details:inline">− less</span>
+            <span className="group-open/details:hidden">+ More</span>
+            <span className="hidden group-open/details:inline">− Less</span>
           </summary>
           <p className="text-muted text-sm mt-2 leading-relaxed border-l border-signal/20 pl-3">
             {entry.details}

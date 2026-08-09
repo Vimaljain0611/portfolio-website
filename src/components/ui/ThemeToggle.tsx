@@ -48,7 +48,7 @@ export function ThemeToggle() {
       className="font-mono text-[11px] tracking-wide px-2.5 py-1 rounded border border-muted/30 text-muted hover:border-paper/40 hover:text-paper transition-all duration-150 flex items-center gap-1.5 bg-ink-soft/40"
     >
       <span>{theme === "dark" ? "☾" : "☼"}</span>
-      <span>{theme}</span>
+      <span>{theme === "dark" ? "Dark" : "Light"}</span>
     </button>
   );
 }

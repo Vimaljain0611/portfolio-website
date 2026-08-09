@@ -1,5 +1,5 @@
 // src/components/layout/Navbar.tsx
-// Responsive navigation bar with smooth theme toggle and mobile scroll support.
+// Responsive navigation bar with smooth theme toggle and single Detail Resume download button.
 
 import Link from "next/link";
 import { Container } from "./Container";
@@ -7,11 +7,11 @@ import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { profile } from "@/data/profile";
 
 const navLinks = [
-  { href: "/#about", label: "about" },
-  { href: "/#skills", label: "skills" },
-  { href: "/#experience", label: "experience" },
-  { href: "/#projects", label: "projects" },
-  { href: "/#contact", label: "contact" },
+  { href: "/#about", label: "About" },
+  { href: "/#skills", label: "Skills" },
+  { href: "/#experience", label: "Experience" },
+  { href: "/#projects", label: "Projects" },
+  { href: "/#contact", label: "Contact" },
 ];
 
 export function Navbar() {
@@ -29,8 +29,8 @@ export function Navbar() {
         </Link>
 
         {/* Nav links & Theme Toggle */}
-        <nav aria-label="Primary navigation" className="flex items-center gap-2 sm:gap-6 min-w-0 overflow-hidden">
-          <ul className="flex items-center gap-3 sm:gap-5 overflow-x-auto no-scrollbar py-1">
+        <nav aria-label="Primary navigation" className="flex items-center gap-2 sm:gap-6 min-w-0">
+          <ul className="flex items-center gap-3 sm:gap-5 overflow-x-auto no-scrollbar py-1 shrink min-w-0">
             {navLinks.map((link) => (
               <li key={link.href} className="shrink-0">
                 <Link
@@ -41,19 +41,19 @@ export function Navbar() {
                 </Link>
               </li>
             ))}
-            {profile.resumeUrl && (
-              <li className="shrink-0">
-                <a
-                  href={profile.resumeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-mono text-xs border border-signal/40 text-signal px-2.5 py-1 rounded hover:bg-signal/10 transition-colors duration-200 inline-block"
-                >
-                  resume ↗
-                </a>
-              </li>
-            )}
           </ul>
+
+          {/* Single Detail Resume Download Button */}
+          {profile.resumeUrl && (
+            <a
+              href={profile.resumeUrl}
+              download="Vimal_Jain_Detail_Resume.pdf"
+              className="font-mono text-xs border border-signal/40 text-signal px-2.5 py-1 rounded hover:bg-signal/10 transition-colors duration-200 inline-flex items-center gap-1 shrink-0"
+            >
+              <span>Detail Resume</span>
+              <span className="text-[10px]">↓</span>
+            </a>
+          )}
 
           <div className="border-l border-ink-soft/60 pl-2 sm:pl-4 shrink-0">
             <ThemeToggle />

@@ -57,7 +57,7 @@ export function ContactForm() {
             {/* Sticky Section label + sidebar details */}
             <div className="md:sticky md:top-24 self-start">
               <span className="font-mono text-[11px] text-muted/60 tracking-widest uppercase block mb-2">
-                section.05
+                Section.05
               </span>
               <h2 className="font-display text-3xl sm:text-4xl text-paper font-semibold leading-tight">
                 Contact
@@ -165,7 +165,7 @@ export function ContactForm() {
                   name="message"
                   required
                   rows={5}
-                  placeholder="Your message…"
+                  placeholder="Your Message…"
                   className={`${inputClass} resize-none`}
                   disabled={state === "loading"}
                 />
@@ -178,7 +178,7 @@ export function ContactForm() {
                   isLoading={state === "loading"}
                   disabled={state === "success"}
                 >
-                  {state === "success" ? "sent ✓" : "send message"}
+                  {state === "success" ? "Sent ✓" : "Send Message"}
                 </Button>
 
                 {state === "success" && (

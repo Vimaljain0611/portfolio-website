@@ -22,23 +22,23 @@ export default function ExperiencePage() {
             href="/"
             className="font-mono text-xs text-muted hover:text-signal transition-colors duration-200 inline-flex items-center gap-1.5 mb-8 border border-ink-soft px-3 py-1.5 rounded bg-ink-soft/40"
           >
-            ← back to home
+            ← Back to Home
           </Link>
 
           <span className="font-mono text-[11px] text-muted/60 tracking-widest uppercase block mb-3">
-            build log / experience
+            Build Log / Experience
           </span>
           <h1 className="font-display text-4xl sm:text-5xl text-paper font-semibold">
             Experience
           </h1>
           <p className="text-muted text-sm mt-4 max-w-lg">
-            {experience.length} entries across tech, business, events, and community work.
+            {experience.length} Entries across Tech, Business, Events, and Community work.
           </p>
         </Container>
       </div>
       {/* Re-uses the same ExperienceSection component as the home page,
           but with section numbering suppressed on the standalone page */}
-      <ExperienceSection entries={experience} sectionLabel="all entries" />
+      <ExperienceSection entries={experience} sectionLabel="All Entries" />
     </PublicLayout>
   );
 }

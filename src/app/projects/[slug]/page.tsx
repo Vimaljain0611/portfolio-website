@@ -45,14 +45,14 @@ export default function ProjectDetailPage({ params }: Props) {
               href="/projects"
               className="hover:text-signal transition-colors duration-200 border border-ink-soft px-3 py-1.5 rounded bg-ink-soft/40"
             >
-              ← back to projects
+              ← Back to Projects
             </Link>
             <span className="text-muted/40">/</span>
             <Link
               href="/"
               className="hover:text-signal transition-colors duration-200 border border-ink-soft px-3 py-1.5 rounded bg-ink-soft/40"
             >
-              home
+              Home
             </Link>
           </div>
 
@@ -73,17 +73,35 @@ export default function ProjectDetailPage({ params }: Props) {
 
           {project.longDescription && (
             <div className="mb-8 space-y-3">
-              {project.longDescription.split("\n").filter(Boolean).map((para, i) => (
-                <p key={i} className="text-muted text-sm leading-relaxed">
-                  {para.trim()}
-                </p>
-              ))}
+              {project.longDescription.split("\n").filter(Boolean).map((line, i) => {
+                const trimmed = line.trim();
+                if (trimmed.startsWith("### ")) {
+                  return (
+                    <h3 key={i} className="font-display text-lg text-paper font-semibold pt-4 pb-1">
+                      {trimmed.replace(/^###\s+/, "")}
+                    </h3>
+                  );
+                }
+                if (trimmed.startsWith("• ") || trimmed.startsWith("- ")) {
+                  return (
+                    <div key={i} className="flex items-start gap-2 pl-2 text-muted text-sm leading-relaxed">
+                      <span className="text-signal shrink-0">•</span>
+                      <span>{trimmed.replace(/^[•\-]\s+/, "")}</span>
+                    </div>
+                  );
+                }
+                return (
+                  <p key={i} className="text-muted text-sm leading-relaxed">
+                    {trimmed}
+                  </p>
+                );
+              })}
             </div>
           )}
 
           <div className="mb-8">
             <p className="font-mono text-xs text-muted/60 uppercase tracking-widest mb-3">
-              stack
+              Stack
             </p>
             <div className="flex flex-wrap gap-2">
               {project.stack.map((tech) => (
@@ -100,7 +118,7 @@ export default function ProjectDetailPage({ params }: Props) {
                 rel="noopener noreferrer"
                 className="font-mono text-xs border border-signal/40 text-signal px-4 py-2 rounded hover:bg-signal/10 transition-colors duration-200"
               >
-                live demo ↗
+                Live Demo ↗
               </a>
             )}
             {project.repoUrl && (
@@ -110,7 +128,7 @@ export default function ProjectDetailPage({ params }: Props) {
                 rel="noopener noreferrer"
                 className="font-mono text-xs border border-paper/20 text-paper px-4 py-2 rounded hover:bg-ink-soft transition-colors duration-200"
               >
-                view repo ↗
+                View Repo ↗
               </a>
             )}
           </div>
