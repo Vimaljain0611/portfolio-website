@@ -7,6 +7,61 @@ import type { Project } from "@/types";
 
 export const projects: Project[] = [
   {
+    slug: "narad-io-hrms-backend",
+    title: "Narad.io HRMS Backend",
+    tag: "Enterprise HRMS",
+    date: "2026-03",
+    category: "work",
+    description:
+      "Multi-tenant HR management platform backend for employee lifecycle, HR workflows, documents, tasks, and real-time collaboration.",
+    longDescription: `### Problem Statement
+The system centralizes HR operations that were previously fragmented or manual, including employee management, onboarding, leave management, task tracking, documents, and notifications. It provides companies with a multi-tenant HR platform with role-based access and real-time updates for employees, managers, HR administrators, and company administrators.
+
+### System Architecture
+The backend is a REST API-first Node.js and Express.js application organized into domain-specific routers, services, models, and middleware. MongoDB with Mongoose stores company, user, employee, task, board, leave, and other HR domain data, with company-level filtering providing tenant isolation. JWT authentication and RBAC middleware control access, while Socket.io provides company-isolated real-time notifications and updates. AWS S3 handles document storage and signed URLs, while document processing, scheduled jobs, and worker processes handle background-oriented operations.
+
+### Key Features
+• Multi-tenant company isolation with company-scoped access control
+• JWT authentication with secure token refresh and RBAC middleware
+• End-to-end employee lifecycle management and onboarding workflows
+• Leave, attendance, task, and project management boards
+• Real-time notifications and activity updates via Socket.io
+• AWS S3 document storage with signed URLs and PDF/Excel/Word document processing
+• Scheduled email reminders and automated HR notifications (SendGrid / Nodemailer)
+• HR services: referrals, feedback, room booking, company policies, and announcements
+
+### Technical Challenges & Engineering Solutions
+• Real-Time Multi-Tenancy: Used Socket.io with company-based namespaces and authentication middleware to isolate real-time communication between companies. Enabled real-time task updates, hiring alerts, and announcements without cross-company leaks.
+• PM2 Cron Execution: Scheduled cron execution strictly on pm_id === 0 when deployed across multiple PM2 instances. Avoided duplicate scheduled jobs while laying groundwork for distributed locking.
+• Non-Blocking Mail Generation: Offloaded heavy PDF/HTML mail template generation using workerpool to spawn separate worker processes, keeping main HTTP event loop responsive.
+• Unified Document Pipeline: Integrated AWS S3 cloud storage alongside PDF, Excel, and Word parsing for secure document management and signed URL access.
+
+### Engineering Impact & Key Metrics
+• Handled ~1,000 concurrent users per server instance
+• Built and maintained 30+ HR-related domain services & REST API endpoints
+
+### Core Contributions
+• Architected Node.js, TypeScript, and Express.js backend services and domain routes.
+• Designed MongoDB/Mongoose schemas for multi-tenant HR models and access boundaries.
+• Implemented JWT auth, role-based authorization (RBAC), and company tenant middleware.
+• Built Socket.io real-time event pipeline and AWS S3 document processing service.
+• Configured node-cron schedules and workerpool asynchronous background tasks.`,
+    stack: [
+      "Node.js",
+      "TypeScript",
+      "Express.js",
+      "MongoDB",
+      "Socket.io",
+      "AWS S3",
+      "Google GenAI",
+      "Mongoose",
+      "JWT",
+      "Workerpool",
+      "PM2",
+    ],
+    featured: true,
+  },
+  {
     slug: "pdf-summarization-platform",
     title: "PDF Summarization Platform",
     tag: "GenAI Platform",
@@ -160,15 +215,67 @@ Featured a custom 24-hour drag-and-drop calendar grid for doctor appointment all
   },
   {
     slug: "althenia",
-    title: "Althenia Healthcare Platform",
-    tag: "Healthcare",
-    date: "2024-08",
+    title: "Althenia Healthcare Coordination & Patient Ecosystem",
+    tag: "Frontend Tech Lead",
+    date: "2026-04",
     category: "work",
+    featured: true,
     description:
-      "Multi-application healthcare management system for patient care coordination, appointments, and document workflows.",
-    longDescription: `Contributed to a suite of integrated healthcare web applications. 
-Handled patient care coordination modules, medical document management workflows, appointment scheduling, and role-based access control.`,
-    stack: ["React", "Node.js", "MongoDB", "Express", "Healthcare Workflows"],
+      "A multi-portal healthcare ecosystem connecting French doctors, independent nurses, and patients through structured digital care coordination workflows.",
+    longDescription: `### Problem Statement
+Althenia was built to digitize healthcare coordination in the French medical sector between prescribing doctors, independent home-care nurses (IDEL), and patients. The platform needed to support patient records, care requests and protocols, prescriptions, team management, delegation, scheduling, treatment evaluations, digital consent, and mobile field workflows while maintaining reliable integrations and healthcare-specific privacy requirements.
+
+### System Architecture
+The ecosystem was divided into independently maintained frontend applications/repositories aligned with distinct healthcare workflows, including the Doctor platform, IDEL nurse platform, Patient portal, and digital signature functionality. The Doctor experience focused on desktop-oriented workflows (DPU patient records, PEC care protocols, digital prescriptions, teams, sites, delegation), while the IDEL application was designed as a mobile-first PWA for field nurses. Built using Vue 3, TypeScript, Pinia, Vue Router, and centralized Axios services, communicating with a Java REST backend with JWT authentication and automatic token refresh.
+
+### Key Features
+• Doctor healthcare portal for patient, care protocol, prescription, team, site, and delegation management
+• DPU (Dossier Patient Unique) patient creation, search, lookup, update, and medical record workflows
+• PEC (Prise En Charge) care protocol creation, clinical follow-up, evaluation, equipment/program selection, and consent upload
+• Digital prescription generation and client-side PDF rendering (html2pdf.js)
+• Healthcare team and member management with 7 role types and permission-based actions
+• Specialized patient workflows for neurostimulation, wound care, urology, fecal disorders, and stoma care
+• Mobile-first nurse agenda, home-visit planning, and interactive TENS/wound-care field protocols
+• PWA installation, onboarding experience, and QR-code medical equipment scanning
+• JWT login, password reset, session synchronization, route guards, and automatic token refresh queue
+• GDPR-aware patient identity masking and RPPS / NIR validation workflows
+
+### Technical Challenges & Engineering Solutions
+• Monolithic Codebase Standardization: Restructured folder hierarchy, introduced typed domain-specific API services, reusable validation utilities, cleaner component patterns, and removed obsolete flows/fields (removing ~855 lines of legacy AdminConsole/AdminInvite code).
+• Backend Contract Standardization: Worked directly with backend developer to review API behavior, refine REST API contracts, standardize response structures and authentication formats, and improve frontend/backend data mapping.
+• Concurrent Token Refresh Queue: Designed a custom Axios token-refresh queue using an isRefreshing guard and failedQueue Promise pattern so only the first request performs token refresh while concurrent failed requests wait and retry.
+• Iterative Client-Driven UI Refinement: Led iterative refinement of UI workflows, forms, API calls, rendering logic, data mapping, and validation based on direct client feedback and operational requirements.
+
+### Key Contributions & Tech Leadership
+• Took primary frontend technical ownership in a small cross-functional team (1 frontend engineer, 1 backend developer, and a technically involved client).
+• Established consistent frontend engineering standards across an initially unstructured codebase (folder structure, service organization, reusable utilities, typed models, component patterns).
+• Refactored monolithic API file into modular typed domain services (authentication, patient, PEC, team, member, delegation, site services).
+• Designed and implemented JWT authentication architecture, Bearer token handling, route guards, and concurrent token refresh queue.
+• Built DPU patient management, team/member management, and helped transition frontend from global admin-console to decentralized site/team management.
+• Created reusable form-validation composables for email, French phone numbers, password strength, NIR, and business validation rules.
+• Implemented route-level lazy loading (37 Doctor routes, 34 IDEL routes) and debounced searches to optimize API loading and rendering efficiency.
+• Implemented digital prescription UI, client-side PDF generation, IDEL PWA onboarding, and QR-code medical equipment scanning.
+
+### Scale & Key Metrics
+• 4,000+ lines of direct code additions across major authentication, patient, team, and API-service work
+• 855+ lines of obsolete legacy code refactored and removed
+• 330+ line monolithic API file refactored into modular domain services
+• 37 Doctor platform routes & 34 IDEL mobile routes architected
+• 7 healthcare team roles supported
+• 3,600s JWT access-token lifetime & 10,000ms HTTP timeout configured`,
+    stack: [
+      "Vue 3",
+      "TypeScript",
+      "Pinia",
+      "Vite",
+      "Tailwind CSS",
+      "Axios",
+      "PWA",
+      "Java",
+      "GCP App Engine",
+      "html2pdf.js",
+      "Vitest",
+    ],
   },
   {
     slug: "html-to-pdf-microservice",

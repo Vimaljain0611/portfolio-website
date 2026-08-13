@@ -23,7 +23,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
         </div>
         {project.featured && (
           <span className="font-mono text-[10px] border border-signal/25 text-signal/60 px-1.5 py-0.5 rounded-full">
-            featured
+            Featured
           </span>
         )}
       </div>
@@ -56,7 +56,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
             rel="noopener noreferrer"
             className="font-mono text-xs text-signal hover:text-signal/70 transition-colors duration-200 flex items-center gap-1"
           >
-            live ↗
+            Live ↗
           </a>
         )}
         {project.repoUrl && (
@@ -66,14 +66,14 @@ export function ProjectCard({ project }: ProjectCardProps) {
             rel="noopener noreferrer"
             className="font-mono text-xs text-muted hover:text-paper transition-colors duration-200 flex items-center gap-1"
           >
-            repo ↗
+            Repo ↗
           </a>
         )}
         <Link
           href={`/projects/${project.slug}`}
           className="font-mono text-xs text-muted hover:text-paper transition-colors duration-200 ml-auto"
         >
-          details →
+          Details →
         </Link>
       </div>
     </Card>

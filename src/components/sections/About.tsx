@@ -14,7 +14,7 @@ export function About() {
             {/* Sticky Section label + heading */}
             <div className="md:sticky md:top-24 self-start">
               <span className="font-mono text-[11px] text-muted/60 tracking-widest uppercase block mb-2">
-                section.01
+                Section.01
               </span>
               <h2 className="font-display text-3xl sm:text-4xl text-paper font-semibold leading-tight">
                 About
@@ -29,22 +29,21 @@ export function About() {
                 </p>
               ))}
 
-              <div className="pt-4 flex flex-wrap gap-3">
+              <div className="pt-4 flex flex-wrap items-center gap-3">
                 {profile.resumeUrl && (
                   <a
                     href={profile.resumeUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-mono text-xs border border-signal/40 text-signal px-4 py-2 rounded hover:bg-signal/10 transition-colors duration-200 inline-flex items-center gap-1"
+                    download="Vimal_Jain_Detail_Resume.pdf"
+                    className="font-mono text-xs border border-signal/50 text-signal px-4 py-2 rounded hover:bg-signal/10 transition-colors duration-200 inline-flex items-center gap-1.5 font-medium shadow-sm"
                   >
-                    view resume ↗
+                    Detail Resume ↓
                   </a>
                 )}
                 <Link
                   href="/#contact"
                   className="font-mono text-xs border border-paper/20 text-paper px-4 py-2 rounded hover:bg-ink-soft transition-colors duration-200"
                 >
-                  get in touch
+                  Get In Touch
                 </Link>
               </div>
             </div>

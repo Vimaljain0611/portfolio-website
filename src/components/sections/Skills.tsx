@@ -14,13 +14,13 @@ export function Skills() {
             {/* Sticky Section label */}
             <div className="md:sticky md:top-24 self-start">
               <span className="font-mono text-[11px] text-muted/60 tracking-widest uppercase block mb-2">
-                section.02
+                Section.02
               </span>
               <h2 className="font-display text-3xl sm:text-4xl text-paper font-semibold leading-tight">
                 Skills
               </h2>
               <p className="font-mono text-xs text-muted mt-3">
-                {profile.skills.length} tools in the stack
+                {profile.skills.length} Tools in the Stack
               </p>
             </div>
 

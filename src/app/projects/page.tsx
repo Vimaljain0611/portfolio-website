@@ -25,13 +25,13 @@ export default function ProjectsPage() {
             href="/"
             className="font-mono text-xs text-muted hover:text-signal transition-colors duration-200 inline-flex items-center gap-1.5 mb-8 border border-ink-soft px-3 py-1.5 rounded bg-ink-soft/40"
           >
-            ← back to home
+            ← Back to Home
           </Link>
 
           {/* Page header */}
           <div className="mb-10">
             <span className="font-mono text-[11px] text-muted/60 tracking-widest uppercase block mb-3">
-              build log / all entries
+              Build Log / All Entries
             </span>
             <h1 className="font-display text-4xl sm:text-5xl text-paper font-semibold">
               Projects
