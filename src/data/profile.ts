@@ -54,5 +54,7 @@ Currently exploring Software Developer / Full-Stack Developer roles where I can 
     phone: "+91 7069484606",
     whatsapp: "https://wa.me/917069484606",
   },
-  resumeUrl: "/resume.pdf",
+  // Points to the tracked download route — counts every download in Firestore.
+  // To skip tracking and serve the PDF directly, change to: "/resume.pdf"
+  resumeUrl: "/api/resume/download",
 };
