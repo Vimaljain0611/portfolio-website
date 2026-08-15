@@ -108,4 +108,6 @@ export interface Profile {
   skills: string[];
   socials: SocialLinks;
   resumeUrl?: string;
+  detailedResumeUrl?: string;
+  shortResumeUrl?: string;
 }

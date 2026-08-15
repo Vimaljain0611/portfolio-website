@@ -30,15 +30,20 @@ export function About() {
               ))}
 
               <div className="pt-4 flex flex-wrap items-center gap-3">
-                {profile.resumeUrl && (
-                  <a
-                    href={profile.resumeUrl}
-                    download="Vimal_Jain_Detail_Resume.pdf"
-                    className="font-mono text-xs border border-signal/50 text-signal px-4 py-2 rounded hover:bg-signal/10 transition-colors duration-200 inline-flex items-center gap-1.5 font-medium shadow-sm"
-                  >
-                    Detail Resume ↓
-                  </a>
-                )}
+                <a
+                  href={profile.shortResumeUrl || "/short-resume.pdf"}
+                  download="Vimal_Jain_Short_Resume.pdf"
+                  className="font-mono text-xs border border-signal/50 text-signal px-3.5 py-2 rounded hover:bg-signal/10 transition-colors duration-200 inline-flex items-center gap-1.5 font-medium shadow-sm"
+                >
+                  Short Resume ↓
+                </a>
+                <a
+                  href={profile.detailedResumeUrl || "/detailed-resume.pdf"}
+                  download="Vimal_Jain_Detail_Resume.pdf"
+                  className="font-mono text-xs border border-signal/30 text-signal/90 px-3.5 py-2 rounded hover:bg-signal/10 transition-colors duration-200 inline-flex items-center gap-1.5 font-medium shadow-sm"
+                >
+                  Detail Resume ↓
+                </a>
                 <Link
                   href="/#contact"
                   className="font-mono text-xs border border-paper/20 text-paper px-4 py-2 rounded hover:bg-ink-soft transition-colors duration-200"

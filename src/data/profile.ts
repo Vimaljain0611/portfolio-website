@@ -55,5 +55,7 @@ Currently exploring Software Developer / Full-Stack Developer roles where I can 
     phone: "+91 7069484606",
     whatsapp: "https://wa.me/917069484606",
   },
-  resumeUrl: "/resume.pdf",
+  resumeUrl: "/detailed-resume.pdf",
+  detailedResumeUrl: "/detailed-resume.pdf",
+  shortResumeUrl: "/short-resume.pdf",
 };
