@@ -9,17 +9,14 @@ import type { TeamMember } from "@/types";
 export const freelanceTeam: TeamMember[] = [
   {
     name: "Vimal Jain",
-    role: "Full-Stack & AI",
-    // avatar: "/images/team/vimal.jpg",  ← uncomment and add image when ready
+    role: "Full-Stack Engineer & AI Lead",
   },
   {
-    name: "Member 1",
-    role: "Shopify & wordpress Developer",
-    // avatar: "/images/team/collaborator.jpg",
+    name: "Shopify & WordPress Lead",
+    role: "E-Commerce & CMS Specialist",
   },
   {
-    name: "Member 2",
-    role: "Content creator (Reels, Post)",
-    // avatar: "/images/team/collaborator.jpg",
+    name: "Media & Content Strategist",
+    role: "Content Creation (Reels, Posts & Branding)",
   },
 ];

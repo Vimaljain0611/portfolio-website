@@ -29,7 +29,7 @@ export function ShowcaseCard({ item }: ShowcaseCardProps) {
         {item.description}
       </p>
 
-      {/* Image placeholder (shown if no image path) */}
+      {/* Image or Domain Banner */}
       {item.image ? (
         <div className="rounded border border-ink-soft/50 overflow-hidden bg-ink-soft/40 h-36 flex items-center justify-center">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -40,11 +40,13 @@ export function ShowcaseCard({ item }: ShowcaseCardProps) {
             loading="lazy"
           />
         </div>
-      ) : (
-        <div className="rounded border border-ink-soft/50 bg-ink-soft/20 h-36 flex items-center justify-center">
-          <span className="font-mono text-xs text-muted/40">no preview</span>
+      ) : item.liveUrl ? (
+        <div className="rounded border border-signal/20 bg-signal/5 h-24 flex items-center justify-center p-4">
+          <span className="font-mono text-xs text-signal/80 truncate">
+            {item.liveUrl.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}
+          </span>
         </div>
-      )}
+      ) : null}
 
       {/* Link */}
       {item.liveUrl && (
@@ -53,9 +55,9 @@ export function ShowcaseCard({ item }: ShowcaseCardProps) {
             href={item.liveUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-mono text-xs text-signal hover:text-signal/70 transition-colors duration-200 flex items-center gap-1"
+            className="font-mono text-xs text-signal hover:text-signal/70 transition-colors duration-200 flex items-center gap-1 font-medium"
           >
-            view live ↗
+            View Live ↗
           </a>
         </div>
       )}

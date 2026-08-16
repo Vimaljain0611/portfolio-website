@@ -1,45 +1,57 @@
 // src/data/freelanceWork.ts
 // ─────────────────────────────────────────────────────────────────────────────
-// PLACEHOLDER CONTENT — used ONLY by the hidden /showcase/fl-9k2m7x route.
-// Never imported by any public page component.
-// To add a client: append one object to the array below. No component edits.
+// Real Client Work — used by the showcase route (/showcase/fl-9k2m7x).
 // ─────────────────────────────────────────────────────────────────────────────
 
 import type { FreelanceItem } from "@/types";
 
 export const freelanceWork: FreelanceItem[] = [
   {
-    title: "Premium Apparel Store Redesign",
+    title: "The Tiny Hands",
     platform: "Shopify",
     description:
-      "Full theme rebuild for a Mumbai-based fashion label. Custom collection filters, size-guide modal, and a 40% improvement in mobile conversion rate after launch.",
-    liveUrl: "https://client-a-example.myshopify.com",
-    image: "/images/freelance/apparel-store.png",
+      "Custom Shopify e-commerce store for kids & baby apparel and accessories, featuring custom product filtering, collection layouts, and optimized mobile checkout.",
+    liveUrl: "https://www.thetinyhands.in/",
     year: "2025",
   },
   {
-    title: "Organic Food D2C Launch",
-    platform: "Shopify",
+    title: "Opulent Chem India",
+    platform: "WordPress",
     description:
-      "End-to-end store setup for a new direct-to-consumer brand: product catalogue, subscription bundles via Recharge, and a custom checkout upsell flow.",
-    image: "/images/freelance/food-store.png",
+      "Corporate industrial website for a leading chemical manufacturer and exporter, featuring product catalog organization, technical specifications, and inquiry flows.",
+    liveUrl: "https://opulentchemindia.com/",
+    year: "2025",
+  },
+  {
+    title: "Brimming Wealth",
+    platform: "WordPress",
+    description:
+      "Financial advisory and wealth management platform built with service highlights, interactive advisory guides, and consultation request workflows.",
+    liveUrl: "https://brimmingwealth.com/",
+    year: "2024–2025",
+  },
+  {
+    title: "Royalty Healthcare",
+    platform: "WordPress",
+    description:
+      "Healthcare services portal featuring medical service listings, specialist doctor highlights, patient inquiry management, and booking workflows.",
+    liveUrl: "https://royaltyhealthcare.in/",
     year: "2024",
   },
   {
-    title: "Architecture Studio Website",
+    title: "Shubh IVF Center",
     platform: "WordPress",
     description:
-      "Bespoke WordPress theme for an architecture firm. Portfolio grid with GSAP-animated project transitions, contact form with CRM integration via WooCommerce webhook.",
-    liveUrl: "https://arch-studio-example.com",
-    image: "/images/freelance/arch-studio.png",
+      "Specialty fertility clinic website with treatment breakdowns, doctor profiles, patient success stories, and online appointment booking.",
+    liveUrl: "https://shubhivf.com/",
     year: "2024",
   },
   {
-    title: "Restaurant Chain Landing Pages",
+    title: "EquiBridgeX",
     platform: "WordPress",
     description:
-      "Multisite WordPress setup for a QSR chain, eight location pages sharing a base theme with per-location menu overrides and Google Maps integration.",
-    image: "/images/freelance/restaurant.png",
-    year: "2023–2024",
+      "Corporate business consulting & financial advisory platform designed for B2B lead generation, service showcases, and client intake.",
+    liveUrl: "https://equibridgex.com/",
+    year: "2024",
   },
 ];
