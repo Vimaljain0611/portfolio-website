@@ -18,18 +18,18 @@
 
 **File:** [src/data/profile.ts](file:///d:/Vimal/poc/src/data/profile.ts)
 
-| # | Field | Current placeholder | What to put |
+| # | Field | Current Value | Verification |
 |---|---|---|---|
-| - [ ] | `name` | `"Vimal Dev"` | Your real full name |
-| - [ ] | `role` | `"Full-Stack Developer"` | Your actual role title |
-| - [ ] | `status` | `"open to work"` | `"open to work"` / `"employed"` / `"freelancing"` |
-| - [ ] | `location` | `"Mumbai, India"` | Your actual city/region |
-| - [ ] | `bio` | Generic placeholder bio | 2–3 sentences, your real story |
-| - [ ] | `skills[]` | Generic tech stack | Your actual skills — add/remove items in the array |
-| - [ ] | `socials.github` | `"https://github.com/yourusername"` | Your actual GitHub URL |
-| - [ ] | `socials.linkedin` | `"https://linkedin.com/in/yourusername"` | Your actual LinkedIn URL |
-| - [ ] | `socials.email` | `"you@example.com"` | Your actual email |
-| - [ ] | `resumeUrl` | `"/resume.pdf"` | Drop your PDF into `public/resume.pdf` — path stays the same |
+| - [x] | `name` | `"Vimal Jain"` | Verified |
+| - [x] | `role` | `"Full-Stack • Node.js • AI Engineer"` | Verified |
+| - [x] | `status` | `"Open to Work"` | Verified |
+| - [x] | `location` | `"Surat, Gujarat, India"` | Verified |
+| - [x] | `bio` | Full 5+ yrs engineering bio | Verified |
+| - [x] | `skills[]` | 27 curated tools & technologies | Verified |
+| - [x] | `socials.github` | `"https://github.com/Vimaljain0611"` | Verified |
+| - [x] | `socials.linkedin` | `"https://www.linkedin.com/in/vimal-jain-dev/"` | Verified |
+| - [x] | `socials.email` | `"jvimal858@gmail.com"` | Verified |
+| - [x] | `resumeUrl` | `"/resume.pdf"` | Verified |
 
 ---
 

@@ -28,6 +28,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_BASE_URL ?? "https://vimaljain.site"),
   title: {
     default: `${profile.name} — ${profile.role}`,
     template: `%s | ${profile.name}`,

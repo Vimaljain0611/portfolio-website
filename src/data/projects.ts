@@ -6,216 +6,325 @@
 import type { Project } from "@/types";
 
 export const projects: Project[] = [
+  // ── Work: Enterprise & Full Stack ───────────────────────────────────────────
   {
     slug: "narad-io-hrms-backend",
-    title: "Narad.io HRMS Backend",
-    tag: "Enterprise HRMS",
+    title: "HRMS Backend Platform",
+    tag: "Enterprise SaaS",
     date: "2026-03",
     category: "work",
+    featured: true,
     description:
-      "Multi-tenant HR management platform backend for employee lifecycle, HR workflows, documents, tasks, and real-time collaboration.",
+      "Multi-tenant HR management backend platform for employee lifecycle, HR workflows, documents, tasks, and real-time collaboration.",
     longDescription: `### Problem Statement
-The system centralizes HR operations that were previously fragmented or manual, including employee management, onboarding, leave management, task tracking, documents, and notifications. It provides companies with a multi-tenant HR platform with role-based access and real-time updates for employees, managers, HR administrators, and company administrators.
+The platform was engineered to centralize core enterprise HR operations that were previously fragmented across manual spreadsheets and disparate tools. It delivers a unified multi-tenant backend supporting employee lifecycle tracking, onboarding, attendance, leave requests, task boards, company document distribution, and real-time company announcements across employees, department managers, HR administrators, and tenant owners.
+
+### Role & Engineering Leadership
+• Served as Backend Architect and Technical Lead on the platform.
+• Coordinated backend feature delivery across 4 interns, including task assignment, architecture planning, sprint tracking, and rigorous code reviews.
+• Provided hands-on implementation across core domain services, authentication, and database schemas.
 
 ### System Architecture
-The backend is a REST API-first Node.js and Express.js application organized into domain-specific routers, services, models, and middleware. MongoDB with Mongoose stores company, user, employee, task, board, leave, and other HR domain data, with company-level filtering providing tenant isolation. JWT authentication and RBAC middleware control access, while Socket.io provides company-isolated real-time notifications and updates. AWS S3 handles document storage and signed URLs, while document processing, scheduled jobs, and worker processes handle background-oriented operations.
+The backend is a REST API-first Node.js and TypeScript application built with Express.js, structured into domain routers, service layers, Mongoose models, and security middleware. Multi-tenancy is enforced at the database level with company-scoped queries and tenant validation middleware to guarantee strict data isolation. Socket.io provides real-time event delivery through company-isolated namespaces, while AWS S3 handles secure document storage using pre-signed URLs.
 
-### Key Features
-• Multi-tenant company isolation with company-scoped access control
-• JWT authentication with secure token refresh and RBAC middleware
-• End-to-end employee lifecycle management and onboarding workflows
-• Leave, attendance, task, and project management boards
-• Real-time notifications and activity updates via Socket.io
-• AWS S3 document storage with signed URLs and PDF/Excel/Word document processing
-• Scheduled email reminders and automated HR notifications (SendGrid / Nodemailer)
-• HR services: referrals, feedback, room booking, company policies, and announcements
+\`\`\`
+Client Requests (Web / Mobile)
+  │
+  ▼
+Nginx Reverse Proxy / SSL Termination
+  │
+  ▼
+Express.js REST API Layer (Node.js & TypeScript)
+  ├── Security: Helmet, CORS, Rate Limiting
+  ├── Authentication: JWT Access & Refresh Token Middleware
+  └── Authorization: Multi-Tenant Tenant Guard & RBAC Middleware
+  │
+  ├── Domain Services Layer
+  │     ├── Employee Lifecycle & Onboarding Workflows
+  │     ├── Attendance & Leave Management
+  │     ├── Task Management (Kanban Boards & Sprints)
+  │     └── HR Services: Room Booking, Referrals, Announcements
+  │
+  ├── Persistence & Caching
+  │     ├── MongoDB / Mongoose (Company-Isolated Schemas)
+  │     └── Redis Cache (User Sessions & Fast State Lookup)
+  │
+  ├── Real-Time Layer: Socket.io (Company-Specific Namespaces)
+  ├── Document Pipeline: AWS S3 with Expiring Signed URLs
+  └── Background Engine: Workerpool & PM2 Master Cron Scheduling
+\`\`\`
+
+### Core Features & Modules
+• Multi-Tenant Isolation: Complete tenant partitioning ensuring cross-company data leakage is impossible at both API and database layers.
+• Authentication & RBAC: Secure JWT authentication with refresh token rotation and granular role-based permissions (Super Admin, Company Admin, HR Manager, Employee).
+• Employee Lifecycle: End-to-end employee record management, department hierarchy, and digital onboarding document tracking.
+• Leave & Attendance: Automated leave approval workflows, leave balance tracking, and attendance logs.
+• Task Management Boards: Real-time Kanban task boards with status updates, assignments, and milestone tracking.
+• Company Document Pipeline: Document uploads (PDF, Word, Excel) with AWS S3 encrypted storage and expiring signed URLs for private downloads.
+• Real-Time Notification Pipeline: Instant task assignment alerts, company announcements, and status changes broadcast via Socket.io.
 
 ### Technical Challenges & Engineering Solutions
-• Real-Time Multi-Tenancy: Used Socket.io with company-based namespaces and authentication middleware to isolate real-time communication between companies. Enabled real-time task updates, hiring alerts, and announcements without cross-company leaks.
-• PM2 Cron Execution: Scheduled cron execution strictly on pm_id === 0 when deployed across multiple PM2 instances. Avoided duplicate scheduled jobs while laying groundwork for distributed locking.
-• Non-Blocking Mail Generation: Offloaded heavy PDF/HTML mail template generation using workerpool to spawn separate worker processes, keeping main HTTP event loop responsive.
-• Unified Document Pipeline: Integrated AWS S3 cloud storage alongside PDF, Excel, and Word parsing for secure document management and signed URL access.
+• Real-Time Multi-Tenancy: Implemented Socket.io company-based namespaces and connection-level JWT authentication to isolate real-time event broadcasts strictly within each tenant organization.
+• PM2 Multi-Instance Cron Isolation: Prevented duplicate scheduled job execution across PM2 cluster instances by gating cron triggers strictly to instance ID 0 (\`process.env.pm_id === '0'\`), avoiding race conditions in email digests.
+• Non-Blocking Document & Mail Generation: Offloaded CPU-heavy PDF generation and templated email assembly using \`workerpool\` worker threads, keeping the primary Node.js event loop unblocked.
+• Unified Document Pipeline: Built automated S3 upload services with mime-type validation, size limits, and pre-signed temporary download URLs for employee sensitive records.
 
-### Engineering Impact & Key Metrics
-• Handled ~1,000 concurrent users per server instance
-• Built and maintained 30+ HR-related domain services & REST API endpoints
-
-### Core Contributions
-• Architected Node.js, TypeScript, and Express.js backend services and domain routes.
-• Designed MongoDB/Mongoose schemas for multi-tenant HR models and access boundaries.
-• Implemented JWT auth, role-based authorization (RBAC), and company tenant middleware.
-• Built Socket.io real-time event pipeline and AWS S3 document processing service.
-• Configured node-cron schedules and workerpool asynchronous background tasks.`,
+### Impact & Verification Status
+> Status: Pre-production enterprise platform.
+• Architecture validated for ~1,000 concurrent simulated users per server instance under load testing.
+• Built and maintained 30+ domain services and REST API endpoints across core HR modules.
+• Successfully led 4 junior developers through sprint delivery and code quality standards.`,
     stack: [
       "Node.js",
-      "TypeScript",
       "Express.js",
+      "TypeScript",
       "MongoDB",
+      "Mongoose",
+      "Redis",
       "Socket.io",
       "AWS S3",
-      "Google GenAI",
-      "Mongoose",
       "JWT",
+      "RBAC",
       "Workerpool",
       "PM2",
     ],
-    featured: true,
-  },
-  {
-    slug: "pdf-summarization-platform",
-    title: "PDF Summarization Platform",
-    tag: "GenAI Platform",
-    date: "2026-02",
-    category: "vibe-coded",
-    description:
-      "Distributed document processing platform handling up to 1,000 PDFs using hierarchical map-reduce AI summarization.",
-    longDescription: `High-throughput PDF processing engine designed for large document workloads. 
-Uses a Node.js/TypeScript Express backend paired with BullMQ, Redis, Socket.IO, MinIO object storage, and MongoDB. 
-AI processing is offloaded to a Python FastAPI service running local Ollama LLM models with hierarchical map-reduce chunking. 
-Frontend built with Next.js featuring real-time progress updates via WebSockets.`,
-    stack: [
-      "Next.js",
-      "TypeScript",
-      "Express",
-      "BullMQ",
-      "Redis",
-      "Socket.IO",
-      "MinIO",
-      "MongoDB",
-      "FastAPI",
-      "Ollama",
-    ],
-    featured: true,
-  },
-  {
-    slug: "stock-watchlist-alert-system",
-    title: "Stock Watchlist & AI Alert System",
-    tag: "FinTech AI",
-    date: "2026-01",
-    category: "vibe-coded",
-    description:
-      "AI-driven stock tracker with per-ticker job processing, technical analysis, LLM sentiment scoring, and Telegram alerts.",
-    longDescription: `Autonomous stock monitoring platform that tracks tickers using BullMQ background jobs. 
-Performs technical indicator calculations alongside LLM-powered sentiment analysis (Ollama) on financial news feeds from Finnhub. 
-Fires instant structured notifications and alert digests via Telegram Bot API.`,
-    stack: [
-      "Node.js",
-      "TypeScript",
-      "BullMQ",
-      "MongoDB",
-      "Redis",
-      "Ollama",
-      "Finnhub API",
-      "Telegram API",
-    ],
-  },
-  {
-    slug: "rag-linkedin-chatbot",
-    title: "RAG LinkedIn & Article Chatbot",
-    tag: "RAG / GenAI",
-    date: "2025-12",
-    category: "vibe-coded",
-    description:
-      "Retrieval-Augmented Generation chatbot answering context-aware questions from scraped LinkedIn posts and technical articles.",
-    longDescription: `Full-stack RAG application built with React/Vite on the frontend and Node/Express on the backend. 
-Ingests, parses, and embeds scraped LinkedIn posts and technical articles using Voyage AI embeddings into Pinecone vector storage. 
-Uses Neon Postgres for user query history and Google Gemini 2.5 Flash for high-speed, grounded conversational answers.`,
-    stack: [
-      "React",
-      "Vite",
-      "Node.js",
-      "Express",
-      "Neon Postgres",
-      "Pinecone",
-      "Voyage AI",
-      "Gemini API",
-    ],
-    featured: true,
-  },
-  {
-    slug: "mern-skill-system-antigravity",
-    title: "MERN Autonomous Skill System",
-    tag: "AI Agent Framework",
-    date: "2025-11",
-    category: "vibe-coded",
-    description:
-      "Autonomous MERN development skill system (v1 & v2) designed for ingestion by AI agent environments with self-correction logic.",
-    longDescription: `Architected a structured skill system and agent execution workflow for full-stack MERN development. 
-Includes intent classification engines, automated task decomposition, code quality gates, and self-correction loops 
-that enable AI coding assistants to scaffold, build, and debug production MERN applications autonomously.`,
-    stack: [
-      "MERN Stack",
-      "AI Agents",
-      "TypeScript",
-      "Node.js",
-      "Self-Correction Engine",
-    ],
-    featured: true,
-  },
-  {
-    slug: "chat-with-documents",
-    title: "Chat with Documents (RAG Assistant)",
-    tag: "Vector Search",
-    date: "2025-10",
-    category: "vibe-coded",
-    description:
-      "AI-powered document assistant allowing users to upload PDFs and ask context-aware questions via vector search.",
-    longDescription: `Document assistant for rapid document querying. Parses PDF uploads into semantic chunks, 
-generates dense vector embeddings, and performs similarity search to retrieve relevant source passages for context-grounded LLM completions.`,
-    stack: ["React", "Node.js", "RAG", "Vector Search", "LLMs", "Express"],
-  },
-  {
-    slug: "ai-document-processing-platform",
-    title: "AI Document Processing Platform",
-    tag: "AI Pipeline",
-    date: "2025-09",
-    category: "vibe-coded",
-    description:
-      "Enterprise platform for document ingestion, structural parsing, embedding generation, and AI-powered search.",
-    longDescription: `End-to-end document processing pipeline handling high-volume document ingestion. 
-Extracts structured metadata, runs automated text parsing and vector embeddings generation, and indexes content into vector databases for intelligent semantic search.`,
-    stack: ["Node.js", "Python", "Vector DB", "LLMs", "Embeddings", "REST"],
   },
   {
     slug: "higher-ed-ai-chatbot",
-    title: "Higher Education AI Chatbot",
-    tag: "EdTech AI",
-    date: "2025-07",
+    title: "Higher Education Pro – AI Chatbot",
+    tag: "EdTech AI / RAG",
+    date: "2025-12",
     category: "work",
-    description:
-      "AI-powered conversational chatbot supporting text and voice interactions for higher education platforms.",
-    longDescription: `Engineered an enterprise AI assistant for university platforms supporting both text and real-time voice interactions. 
-Integrated RAG workflows over academic handbooks and course catalogues with LLM APIs to deliver instant, accurate student support.`,
-    stack: ["React", "Node.js", "RAG", "LLMs", "Voice AI", "EdTech"],
     featured: true,
+    repoUrl: "https://github.com/Vimaljain0611/Higher-Edu-Pro-Chatbot",
+    description:
+      "End-to-end RAG-powered higher education conversational assistant with schema-aware chunking, vector retrieval, voice streaming, and WordPress embedding.",
+    longDescription: `### Problem Statement
+Higher education institutions manage vast, complex catalogs of unstructured and semi-structured training documents, including academic handbooks, curriculum roadmaps, admission PDFs, FAQ CSVs, and campus navigation guides. Prospective and enrolled students frequently struggle to find authoritative answers quickly. This solution delivers a domain-grounded conversational AI assistant capable of answering student inquiries accurately using institutional source materials with verified retrieval grounding.
+
+### Role & Contributions
+• Role: Full Stack Developer / AI Integration Engineer.
+• Implemented core components of the end-to-end RAG pipeline for structured CSV and PDF documents.
+• Built the interactive React chatbot user interface with real-time token streaming and voice controls.
+• Integrated VoyageAI dense embeddings and Pinecone vector database with metadata filtering.
+• Implemented retrieval tracing, context deduplication, and grounded Gemini LLM response assembly.
+• Integrated Deepgram real-time Speech-to-Text (STT) and Text-to-Speech (TTS) for voice conversations.
+• Configured secure cross-origin WordPress iframe embedding for university web pages.
+
+### System Architecture & Responsibilities
+The system enforces strict architectural separation of concerns across three primary tiers:
+• React Frontend Tier: User chat interface, audio recording/playback controls, streaming token renderer, and conversation history view.
+• Node.js Gateway Tier: Frontend integration layer handling session management, browser streaming coordination, and security boundary.
+• Python / FastAPI AI Backend Tier: High-performance AI microservice orchestrating document ingestion, chunking, embedding generation, Pinecone vector querying, LLM prompt assembly with Gemini, and Deepgram voice integration.
+
+\`\`\`
+Knowledge Ingestion Pipeline:
+Source Documents (PDF / CSV / FAQs / Academic Roadmaps)
+  │
+  ▼
+Structural Parsing & Validation
+  │
+  ▼
+Schema-Aware Document Chunking (spaCy NLP)
+  │  ├── Preserves tabular column-row relationships in CSVs
+  │  └── Semantic paragraph segmentation in academic PDFs
+  │
+  ▼
+VoyageAI Dense Vector Embeddings Generation
+  │
+  ▼
+Pinecone Vector Database (Indexed with Metadata Filters)
+
+────────────────────────────────────────────────────────────
+
+Query & Response Retrieval Pipeline:
+User Query (Text or Voice Audio via Deepgram STT)
+  │
+  ▼
+FastAPI AI Backend: Query Pre-processing & Embedding
+  │
+  ▼
+Pinecone Similarity Search (Top-K Dense Vector Retrieval)
+  │
+  ▼
+Metadata Filtering (Document Type, Category, Academic Year)
+  │
+  ▼
+Context Deduplication & Semantic Re-ranking
+  │
+  ▼
+Ranked Context Assembly + System Prompt
+  │
+  ▼
+Google Gemini LLM (Grounded Context Completion)
+  │
+  ▼
+Token Streaming Response (Server-Sent Events)
+  │
+  ├── Node.js Streaming Gateway
+  │     │
+  │     ▼
+  │   React Chatbot UI (Markdown & Token Stream)
+  │
+  └── Deepgram TTS (Real-Time Audio Stream Synthesis)
+\`\`\`
+
+### Key Technical Innovations
+• Schema-Aware Chunking: Standard naive fixed-size chunking destroys tabular semantics in CSV training files and academic requirement grids. Implemented schema-aware chunking that preserves row-header associations and document hierarchies, ensuring retrieved passages retain complete factual context.
+• Metadata Filtering & Retrieval Tracing: Added structured metadata tagging (source department, document version, publication date, semester) allowing dynamic query-time filtering in Pinecone. Implemented retrieval tracing to log and inspect similarity scores and retrieved passage IDs.
+• Context Deduplication: Ingesting overlapping documents can flood LLM context windows with redundant passages. Added semantic deduplication to prune repetitive chunks before passing context to Gemini, maximizing informative context within token limits.
+• Low-Latency Token Streaming: Engineered Server-Sent Events (SSE) streaming from FastAPI through the Node.js layer to the React client, achieving immediate perceived response time for users.
+• Multimodal Voice Integration: Connected Deepgram streaming STT for hands-free student queries and Deepgram TTS for natural voice playback of answers.
+• WordPress Iframe Embedding: Packaged the React client as an embeddable widget with cross-domain postMessage synchronization for university portal WordPress installations.
+
+### Impact & Verification
+> Verification Status: Confirmed historical solution deployed and used by approximately 50 users during institutional evaluation.
+• Successfully delivered verified, source-grounded answers without hallucinating non-institutional policies.
+• Provided natural dual-mode (text and voice) interaction across desktop and mobile browsers.`,
+    stack: [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "Python",
+      "FastAPI",
+      "RAG",
+      "VoyageAI",
+      "Pinecone",
+      "Google Gemini",
+      "Deepgram",
+      "spaCy",
+      "WordPress",
+    ],
+  },
+  {
+    slug: "pubble",
+    title: "Pubble – Real-Time Collaboration Platform",
+    tag: "Real-Time Collaboration",
+    date: "2023-12",
+    category: "work",
+    featured: true,
+    description:
+      "Real-time audience engagement platform integrating interactive polling, live commentary, and synchronized presentation workflows with Google Slides and Microsoft PowerPoint.",
+    longDescription: `### Problem Statement
+Live presentations often suffer from one-way communication where presenters speak to passive audiences. Pubble was designed to transform presentations into interactive, two-way collaborative experiences by embedding real-time polling, live Q&A, audience commentary, and voting directly inside Google Slides and Microsoft PowerPoint workflows.
+
+### System Architecture & Third-Party Integrations
+The platform bridges presentation desktop and web runtimes with an event-driven real-time backend:
+• Microsoft PowerPoint Add-in: Developed using Office.js to integrate within native PowerPoint desktop and web clients via task-pane apps.
+• Google Slides Add-on: Developed using Google Apps Script and custom web dialogs embedded within Google Workspace presentations.
+• Backend Layer: Event-driven Node.js and Socket.io server utilizing Redis for room-state caching, pub-sub broadcasting, and low-latency data access.
+
+\`\`\`
+Presenter (PowerPoint / Google Slides)         Audience Participants (Mobile / Web)
+            │                                             │
+            ▼                                             ▼
+  Office.js / Apps Script UI                     React Mobile Web App
+            │                                             │
+            ├─────────────────────┬───────────────────────┤
+                                  │
+                                  ▼
+                     WebSocket Gateway (Socket.io)
+                                  │
+                                  ▼
+                     Node.js Event-Driven Backend
+                                  ├── Connection Lifecycle & Room Management
+                                  ├── Event Handlers (Polls, Votes, Comments)
+                                  └── postMessage Slides Communication
+                                  │
+                                  ▼
+                     Redis Cache & In-Memory Store
+                     (Room States, Active Polls, Vote Counters)
+\`\`\`
+
+### Key Engineering Contributions
+• Removed Google Slides Backend Dependency: Replaced an expensive server-side proxy polling architecture for Google Slides with an optimized client-side \`postMessage\` communication bridge between the embedded iframe and presentation runtime. This eliminated unnecessary round-trip latency and removed server infrastructure bottlenecks.
+• 30% API Response Time Reduction: Benchmarked and optimized critical query paths using Redis in-memory caching for active room state, reducing measured backend response times by 30% under repeated poll data lookups.
+• Slide-to-Navigation Synchronization: Diagnosed and resolved a critical legacy bug where switching presentation slides failed to update the active selection index in the left-hand slide navigator, restoring seamless two-way state synchronization.
+• WebSocket Lifecycle Management: Implemented robust connection heartbeat handling, room reconnect logic, and event debouncing to handle mobile network drops during live auditorium presentations.
+• Real-Time Polling & Voting Engine: Built live aggregate voting where audience submissions immediately recalculate totals in Redis and broadcast updated percentage metrics to presenter displays with sub-second visual refresh.
+
+### Scalability & Benchmark Targets
+> Architectural Target: Scalable event-driven architecture designed to support 10K+ concurrent audience connections across active rooms.
+• Verified 30% API latency improvement achieved via Redis caching for presentation state endpoints.
+• Successfully supported cross-platform presentations across Windows, macOS, and browser environments.`,
+    stack: [
+      "React",
+      "Node.js",
+      "Socket.io",
+      "Redis",
+      "Office.js",
+      "Google Apps Script",
+      "JavaScript",
+      "WebSockets",
+      "REST APIs",
+    ],
   },
   {
     slug: "progress-maker",
-    title: "ProgressMaker",
-    tag: "Enterprise KPI",
+    title: "ProgressMaker – Enterprise Management & Progress Tracking",
+    tag: "Enterprise Analytics",
     date: "2025-04",
     category: "work",
+    repoUrl: "https://github.com/Vimaljain0611/syncfusion-task",
     description:
-      "Enterprise performance management platform for KPI tracking, analytics, interactive dashboards, and automated reporting.",
-    longDescription: `Architected reusable D3.js visualization modules and custom reporting components within an Angular enterprise application. 
-Delivered real-time executive KPI dashboards, historical trend reporting, and configurable analytics widgets.`,
-    stack: ["Angular", "D3.js", "TypeScript", "REST APIs", "Analytics"],
-  },
-  {
-    slug: "iyuga",
-    title: "Iyuga Healthcare Scheduling",
-    tag: "Healthcare",
-    date: "2024-11",
-    category: "work",
-    description:
-      "Healthcare scheduling platform featuring an interactive 24-hour drag-and-drop calendar and D3.js data visualizations.",
-    longDescription: `Developed a high-concurrency patient scheduling system built with React. 
-Featured a custom 24-hour drag-and-drop calendar grid for doctor appointment allocation, conflict resolution, and D3.js patient volume analytics.`,
-    stack: ["React", "D3.js", "JavaScript", "REST APIs", "Healthcare"],
+      "Enterprise progress tracking and KPI management system with a reusable date/time engine, D3.js visualizations, and consolidated API architecture.",
+    longDescription: `### Problem Statement
+ProgressMaker is an enterprise-scale management and progress tracking platform deployed across organizations to monitor strategic objectives, KPI targets, execution elements, and performance measures across multiple organizational tiers. The platform required dynamic reporting intervals (daily, monthly, quarterly, yearly), complex fiscal-year alignments, and responsive visualization of high-density organizational metrics across large enterprise user bases.
+
+### Role & Team Collaboration
+• Role: Frontend Engineer (Angular).
+• Collaborated within a cross-functional development team of approximately 12 engineers.
+• Owned the architecture of reusable date/time engines, charting modules, and reporting interfaces.
+• Partnered with backend engineering to refine API contracts and optimize network payload structures.
+
+### System Architecture & Data Visualization
+Built with Angular, TypeScript, and RxJS, the frontend leverages D3.js for custom mathematical chart visualizations and Syncfusion / PrimeNG enterprise component suites for hierarchical data grids and KPI trees.
+
+\`\`\`
+User Query (Interval / Date Range / Fiscal Year Selection)
+  │
+  ▼
+Angular Reusable Date/Time Engine
+  ├── Fiscal Year Calculations (Quarter Offsets, Custom Calendar Windows)
+  └── Standard Intervals: Daily, Monthly, Quarterly, Yearly Date Math
+  │
+  ▼
+Consolidated API Gateway Request
+  └── 1 Unified Request replacing 6 legacy independent endpoint calls
+  │
+  ▼
+RxJS Reactive Stream Pipelines
+  ├── Data Normalization & Transformation
+  └── Multi-Tier Metric Aggregation
+  │
+  ├── Syncfusion Tree-Grids (Execution Elements & Measure Hierarchies)
+  ├── D3.js Interactive Analytics Charts (Trends & Performance Over Time)
+  └── PrimeNG Dashboard Widgets (KPI Cards & Progress Gauges)
+\`\`\`
+
+### Key Engineering Contributions
+• Reusable Date/Time & Reporting Engine: Built a centralized, reusable date/time engine capable of computing dynamic calendar intervals (daily, monthly, quarterly, yearly), custom date spans, and organizational fiscal-year calendars. This engine eliminated duplicate date-handling code across reporting widgets and guaranteed temporal consistency across all charts and export tables.
+• API Request Consolidation: Worked directly with backend engineers to consolidate 6 individual API requests into 1 unified batch request for key reporting operations. This eliminated redundant HTTP handshakes, decreased frontend state synchronization overhead, and simplified UI loading states.
+• D3.js & Syncfusion Visualization Integration: Designed and integrated custom D3.js chart components for performance trend lines alongside Syncfusion tree grids for multi-level KPI decomposition, enabling users to drill down from high-level objectives into specific execution measures.
+• Frontend Architecture & Maintainability: Restructured legacy Angular modules into modular feature domains with strong TypeScript typing and RxJS observable pipelines, significantly improving code maintainability and developer onboarding across the 12-person team.
+
+### Engineering Focus
+> Positioning: Enterprise frontend architecture, reusable reporting systems, data visualization, API contract optimization, and scalable Angular engineering.`,
+    stack: [
+      "Angular",
+      "TypeScript",
+      "RxJS",
+      "D3.js",
+      "Syncfusion",
+      "PrimeNG",
+      "SCSS",
+      "Bootstrap",
+      "REST APIs",
+    ],
   },
   {
     slug: "althenia",
-    title: "Althenia Healthcare Coordination & Patient Ecosystem",
+    title: "Althenia – Healthcare Coordination & Patient Ecosystem",
     tag: "Frontend Tech Lead",
     date: "2026-04",
     category: "work",
@@ -226,43 +335,48 @@ Featured a custom 24-hour drag-and-drop calendar grid for doctor appointment all
 Althenia was built to digitize healthcare coordination in the French medical sector between prescribing doctors, independent home-care nurses (IDEL), and patients. The platform needed to support patient records, care requests and protocols, prescriptions, team management, delegation, scheduling, treatment evaluations, digital consent, and mobile field workflows while maintaining reliable integrations and healthcare-specific privacy requirements.
 
 ### System Architecture
-The ecosystem was divided into independently maintained frontend applications/repositories aligned with distinct healthcare workflows, including the Doctor platform, IDEL nurse platform, Patient portal, and digital signature functionality. The Doctor experience focused on desktop-oriented workflows (DPU patient records, PEC care protocols, digital prescriptions, teams, sites, delegation), while the IDEL application was designed as a mobile-first PWA for field nurses. Built using Vue 3, TypeScript, Pinia, Vue Router, and centralized Axios services, communicating with a Java REST backend with JWT authentication and automatic token refresh.
+The ecosystem is divided into independently maintained frontend applications aligned with distinct medical coordination workflows:
+• Doctor Healthcare Platform: Desktop-oriented clinical portal for DPU patient records, PEC care protocols, digital prescriptions, team administration, site allocation, and medical delegations.
+• IDEL Nurse Mobile Platform: Mobile-first Progressive Web App (PWA) designed for field nurses handling daily visit agendas, QR-code medical equipment scanning, and interactive wound-care/TENS protocols.
+• Patient & Digital Signature Portal: Digital consent workflows and secure electronic signature collection.
+• Backend Layer: Java REST API hosted on Google Cloud Platform (GCP) App Engine with JWT Bearer authentication and MySQL database.
 
-### Key Features
-• Doctor healthcare portal for patient, care protocol, prescription, team, site, and delegation management
-• DPU (Dossier Patient Unique) patient creation, search, lookup, update, and medical record workflows
-• PEC (Prise En Charge) care protocol creation, clinical follow-up, evaluation, equipment/program selection, and consent upload
-• Digital prescription generation and client-side PDF rendering (html2pdf.js)
-• Healthcare team and member management with 7 role types and permission-based actions
-• Specialized patient workflows for neurostimulation, wound care, urology, fecal disorders, and stoma care
-• Mobile-first nurse agenda, home-visit planning, and interactive TENS/wound-care field protocols
-• PWA installation, onboarding experience, and QR-code medical equipment scanning
-• JWT login, password reset, session synchronization, route guards, and automatic token refresh queue
-• GDPR-aware patient identity masking and RPPS / NIR validation workflows
+\`\`\`
+Doctor Portal (Desktop Vue 3)           IDEL Nurse Field App (Mobile PWA)
+           │                                          │
+           ├────────────────────┬─────────────────────┤
+                                │
+                                ▼
+                     Pinia State & Domain Services
+                                │
+                                ▼
+                     Axios HTTP Client Layer
+                                │
+                    ┌───────────┴───────────┐
+                    ▼                       ▼
+            Standard Request        Token Refresh Queue
+                                    (isRefreshing Guard &
+                                     failedQueue Promises)
+                                │
+                                ▼
+                     Java REST API (GCP App Engine)
+                                │
+                                ▼
+                     Healthcare MySQL Database
+\`\`\`
 
-### Technical Challenges & Engineering Solutions
-• Monolithic Codebase Standardization: Restructured folder hierarchy, introduced typed domain-specific API services, reusable validation utilities, cleaner component patterns, and removed obsolete flows/fields (removing ~855 lines of legacy AdminConsole/AdminInvite code).
-• Backend Contract Standardization: Worked directly with backend developer to review API behavior, refine REST API contracts, standardize response structures and authentication formats, and improve frontend/backend data mapping.
-• Concurrent Token Refresh Queue: Designed a custom Axios token-refresh queue using an isRefreshing guard and failedQueue Promise pattern so only the first request performs token refresh while concurrent failed requests wait and retry.
-• Iterative Client-Driven UI Refinement: Led iterative refinement of UI workflows, forms, API calls, rendering logic, data mapping, and validation based on direct client feedback and operational requirements.
+### Key Technical Challenges & Solutions
+• Monolithic Codebase Standardization: Restructured folder hierarchy, introduced typed domain-specific API services, reusable validation composables, cleaner component patterns, and removed obsolete legacy flows (deleting ~855 lines of outdated admin-console code).
+• Concurrent Token Refresh Queue: Designed a custom Axios token-refresh queue using an \`isRefreshing\` boolean guard and a \`failedQueue\` Promise array. When a JWT access token expires during concurrent API requests, only the first request performs the token renewal while concurrent requests pause in the queue and retry automatically upon token acquisition.
+• Backend Contract Standardization: Partnered directly with the backend Java team to standardize REST responses, normalize pagination payloads, and align data structures across both web and mobile clients.
+• Mobile Field Reliability (PWA): Engineered offline-capable PWA capabilities with service workers, local caching, and camera-based QR-code scanning for medical devices in home-care settings.
 
-### Key Contributions & Tech Leadership
-• Took primary frontend technical ownership in a small cross-functional team (1 frontend engineer, 1 backend developer, and a technically involved client).
-• Established consistent frontend engineering standards across an initially unstructured codebase (folder structure, service organization, reusable utilities, typed models, component patterns).
-• Refactored monolithic API file into modular typed domain services (authentication, patient, PEC, team, member, delegation, site services).
-• Designed and implemented JWT authentication architecture, Bearer token handling, route guards, and concurrent token refresh queue.
-• Built DPU patient management, team/member management, and helped transition frontend from global admin-console to decentralized site/team management.
-• Created reusable form-validation composables for email, French phone numbers, password strength, NIR, and business validation rules.
-• Implemented route-level lazy loading (37 Doctor routes, 34 IDEL routes) and debounced searches to optimize API loading and rendering efficiency.
-• Implemented digital prescription UI, client-side PDF generation, IDEL PWA onboarding, and QR-code medical equipment scanning.
-
-### Scale & Key Metrics
-• 4,000+ lines of direct code additions across major authentication, patient, team, and API-service work
-• 855+ lines of obsolete legacy code refactored and removed
-• 330+ line monolithic API file refactored into modular domain services
-• 37 Doctor platform routes & 34 IDEL mobile routes architected
-• 7 healthcare team roles supported
-• 3,600s JWT access-token lifetime & 10,000ms HTTP timeout configured`,
+### Key Contributions & Scale
+• Took primary frontend technical ownership across Doctor, IDEL Nurse, and Patient modules.
+• 4,000+ lines of direct code additions across major authentication, patient, and clinical protocol modules.
+• Architected 37 Doctor platform routes and 34 IDEL mobile routes.
+• Supported 7 distinct healthcare team roles with permission-scoped actions.
+• Built client-side PDF generation (\`html2pdf.js\`) for medical prescriptions and clinical protocols.`,
     stack: [
       "Vue 3",
       "TypeScript",
@@ -283,40 +397,290 @@ The ecosystem was divided into independently maintained frontend applications/re
     tag: "Microservice",
     date: "2024-05",
     category: "work",
+    repoUrl: "https://github.com/Vimaljain0611/pdf-worker",
     description:
-      "High-performance Node.js microservice for secure HTML-to-PDF conversion with support for math equations and large documents.",
-    longDescription: `Built a scalable, secure Node.js document conversion service capable of rendering complex HTML, 
-KaTeX/MathJax mathematical equations, dynamic charts, and high-resolution images into PDF reports at high throughput.`,
-    stack: ["Node.js", "Express", "Puppeteer", "LaTeX", "Microservices"],
+      "Stateless Node.js microservice converting dynamic HTML, MathJax/LaTeX mathematical formulas, dynamic charts, and large documents into publication-grade PDFs.",
+    longDescription: `### Problem Statement
+Generating high-fidelity PDF reports containing dynamic SVG charts, tabular data, and complex mathematical notation (KaTeX / MathJax) in high-volume environments frequently destabilizes standard application servers due to headless browser memory leaks, zombie processes, and CPU spikes. This project delivered a dedicated, isolated, and scalable document-generation microservice engineered for high throughput and bulletproof process stability.
+
+### System Architecture
+The microservice is built on Node.js and Express.js, backed by headless Chromium controlled via Puppeteer. Asynchronous conversion jobs are managed through BullMQ queues running over Redis to isolate heavy document rendering from primary API response cycles. Finished PDF artifacts are automatically streamed to AWS S3 storage with expiring signed URLs returned to clients.
+
+\`\`\`
+Client Application (HTTP Request)
+  │
+  ▼
+Express.js REST Microservice
+  ├── Payload Validation & Security Sanitization
+  └── Job Enqueueing
+  │
+  ▼
+BullMQ Task Queue (Redis Backed)
+  │
+  ▼
+Worker Process Pool
+  │
+  ├── Browser Instance Pool (Lifecycle Manager)
+  │     │
+  │     ▼
+  │   Puppeteer / Headless Chromium
+  │     ├── HTML/CSS Rendering
+  │     ├── KaTeX / LaTeX Formula Evaluation
+  │     ├── Chart & SVG Render Synchronization
+  │     └── PDF Buffer Generation
+  │
+  ▼
+AWS S3 Object Storage
+  │
+  ▼
+Expiring Pre-Signed Download URL Response
+\`\`\`
+
+### Technical Challenges & Reliability Engineering
+• Browser Process Leaks & Crashes: Addressed severe Chromium memory consumption and zombie process proliferation by building a strict browser lifecycle manager. Implemented browser instance recycling after a configured number of jobs, explicit process teardown hooks on errors, and health checks to detect hung pages.
+• Mathematical Notation Rendering: Ensured KaTeX and MathJax formulas fully evaluate before triggering PDF rasterization by combining DOM readyState listeners with explicit formula render guards.
+• Concurrency Throttling: Utilized BullMQ queue concurrency controls to prevent server exhaustion under sudden bursts of report-generation requests.
+• Cloud Storage Streaming: Streamed generated PDF binary buffers directly to AWS S3 without writing temporary files to local disk, maximizing container statelessness and horizontal scalability.`,
+    stack: [
+      "Node.js",
+      "Express.js",
+      "Puppeteer",
+      "Chromium",
+      "BullMQ",
+      "Redis",
+      "AWS S3",
+      "KaTeX",
+      "LaTeX",
+      "Docker",
+    ],
   },
   {
-    slug: "pubble",
-    title: "Pubble Presentation Add-ins",
-    tag: "Integrations",
-    date: "2023-12",
+    slug: "iyuga",
+    title: "Iyuga – Healthcare Scheduling Platform",
+    tag: "Healthcare / Data Viz",
+    date: "2024-11",
     category: "work",
     description:
-      "Live audience engagement platform integrating real-time polling with Google Slides and Microsoft PowerPoint.",
-    longDescription: `Built cross-platform add-ins for Google Slides and Microsoft PowerPoint. 
-Enabled real-time slide synchronization, live Q&A, and interactive audience polling during live presentations via WebSockets.`,
+      "Healthcare scheduling platform featuring an interactive 24-hour drag-and-drop calendar and D3.js data visualizations.",
+    longDescription: `### Problem Statement
+Clinical environments require precision scheduling to avoid room conflicts, double-booking, and physician burnout. Iyuga was developed as a responsive scheduling platform for clinics and hospitals to manage physician appointments, operating room availability, and outpatient consultations across fine-grained time intervals.
+
+### System Architecture & Visualization
+Developed with React and D3.js, the system features a custom interactive 24-hour scheduler segmented into 15-minute intervals. The UI supports real-time appointment dragging, interval resizing, overlap prevention, and multi-physician day views.
+
+\`\`\`
+Physician & Room Schedule Data (REST API)
+  │
+  ▼
+React State Management & Interval Engine
+  │
+  ├── 24-Hour Schedule Matrix (15-Minute Grid Subdivisions)
+  ├── Drag-and-Drop Interaction Layer (HTML5 / SVG Coordinates)
+  └── Collision Detection & Conflict Guard
+  │
+  ├── Visual Grid Renderer (Interactive SVG Appointments)
+  └── D3.js Analytics Engine (Occupancy Trends & Peak Hours)
+\`\`\`
+
+### Key Engineering Contributions
+• Interactive 24-Hour Calendar Grid: Engineered custom SVG-based scheduling components rendering 24-hour schedules in 15-minute blocks with responsive drag-and-drop appointment allocation.
+• Dynamic Conflict Resolution: Implemented client-side collision detection algorithms that validate doctor availability, room capacity, and minimum buffer times before confirming schedule changes.
+• D3.js Analytics Dashboards: Built interactive D3.js data visualizations illustrating patient volume trends, department utilization percentages, and peak clinic arrival hours.
+• Responsive Performance: Handled hundreds of simultaneous schedule segments without UI lag through component memoization and virtualized day/week views.`,
     stack: [
+      "React",
+      "D3.js",
+      "SVG",
       "JavaScript",
-      "Google Slides API",
-      "PowerPoint Add-ins",
-      "WebSockets",
-      "Node.js",
+      "HTML5",
+      "REST APIs",
+      "Healthcare",
     ],
   },
   {
     slug: "therapy-game",
-    title: "Therapy Game (IoT Rehabilitation)",
+    title: "Therapy Game – IoT Rehabilitation Platform",
     tag: "IoT MedTech",
     date: "2023-06",
     category: "work",
     description:
       "Unity-based rehabilitation application integrating BLE-enabled EMG sensors to gamify physiotherapy and track muscle recovery.",
-    longDescription: `Developed a gamified physical therapy application in Unity (C#). 
-Interfaced via Bluetooth Low Energy (BLE) with electromyography (EMG) muscle sensors to translate patient physical movements into real-time game inputs and recovery analytics.`,
-    stack: ["Unity", "C#", "BLE Sensors", "IoT", "Healthcare"],
+    longDescription: `### Problem Statement
+Traditional physical therapy rehabilitation exercises are often repetitive and unengaging for patients recovering from neuromuscular injuries, leading to low adherence and unmonitored recovery progress. Therapy Game was created to gamify physical therapy by translating live neuromuscular contractions into real-time interactive gameplay.
+
+### System Architecture & IoT Integration
+Built in Unity with C#, the application connects to medical-grade Electromyography (EMG) muscle sensors over Bluetooth Low Energy (BLE). Micro-voltage muscle contractions are captured, calibrated, and mapped to game mechanics (such as flight elevation, obstacle avoidance, and target acquisition) in real time.
+
+\`\`\`
+Patient Muscle Contraction (EMG Sensors)
+  │
+  ▼
+Bluetooth Low Energy (BLE) Wireless Stream
+  │
+  ▼
+Unity C# Hardware Communication Layer
+  ├── Signal Calibration & Noise Filtering
+  └── Contraction Intensity Normalization
+  │
+  ├── Real-Time Game Mechanics Engine (Physics & Player Input)
+  └── Recovery Analytics Module (Repetitions, Fatigue, Amplitude)
+  │
+  ▼
+Patient Feedback Display & Clinician Telemetry Logs
+\`\`\`
+
+### Key Engineering Contributions
+• BLE Sensor Communication: Implemented asynchronous Bluetooth Low Energy protocols to stream raw micro-volt sensor telemetry into the Unity runtime with minimal latency.
+• Signal Filtering & Normalization: Developed mathematical smoothing and threshold calibration algorithms to distinguish voluntary muscle contractions from baseline electrical noise.
+• Interactive Biofeedback: Designed engaging game levels that encourage specific muscle activation patterns while preventing over-exertion through automated fatigue detection.
+• Telemetry & Progress Tracking: Recorded repetition counts, peak contraction amplitude, and endurance metrics for physical therapists to evaluate patient recovery trajectories.`,
+    stack: [
+      "Unity",
+      "C#",
+      "BLE Sensors",
+      "EMG Hardware",
+      "IoT",
+      "Healthcare",
+      "Data Analytics",
+    ],
+  },
+
+  // ── Personal & AI-Driven / Vibe-Coded Systems ──────────────────────────────
+  {
+    slug: "pdf-summarization-platform",
+    title: "PDF Summarization Platform",
+    tag: "GenAI Platform",
+    date: "2026-02",
+    category: "vibe-coded",
+    featured: true,
+    description:
+      "Distributed document processing platform handling up to 1,000 PDFs using hierarchical map-reduce AI summarization.",
+    longDescription: `### Architecture Overview
+A high-throughput distributed document processing platform designed to summarize large document collections at scale. Built with a Node.js and TypeScript Express backend paired with BullMQ, Redis, Socket.IO, MinIO S3-compatible object storage, and MongoDB.
+
+### AI Processing Engine
+AI summarization workloads are orchestrated via a Python FastAPI microservice utilizing local Ollama models (Llama 3 / Mistral) with hierarchical map-reduce chunking. Long documents are split into semantic chapters, summarized in parallel (Map phase), and synthesized into executive briefings (Reduce phase). Real-time progress is streamed to a Next.js dashboard over WebSockets.`,
+    stack: [
+      "Next.js",
+      "TypeScript",
+      "Express.js",
+      "BullMQ",
+      "Redis",
+      "Socket.IO",
+      "MinIO",
+      "MongoDB",
+      "FastAPI",
+      "Ollama",
+    ],
+  },
+  {
+    slug: "stock-watchlist-alert-system",
+    title: "Stock Watchlist & AI Alert System",
+    tag: "FinTech AI",
+    date: "2026-01",
+    category: "vibe-coded",
+    description:
+      "AI-driven stock tracker with per-ticker job processing, technical analysis, LLM sentiment scoring, and Telegram alerts.",
+    longDescription: `### Architecture Overview
+An autonomous stock monitoring platform that tracks equity tickers using BullMQ background queues running in Node.js and TypeScript. 
+
+### Processing Pipeline
+The system polls financial news and price feeds via Finnhub API, performs technical indicator computations (SMA, RSI, MACD), and executes LLM-powered sentiment analysis (Ollama) on breaking company news. High-conviction alerts and formatted daily digests are dispatched instantly via Telegram Bot API webhooks.`,
+    stack: [
+      "Node.js",
+      "TypeScript",
+      "BullMQ",
+      "MongoDB",
+      "Redis",
+      "Ollama",
+      "Finnhub API",
+      "Telegram API",
+    ],
+  },
+  {
+    slug: "rag-linkedin-chatbot",
+    title: "RAG LinkedIn & Article Chatbot",
+    tag: "RAG / GenAI",
+    date: "2025-12",
+    category: "vibe-coded",
+    featured: true,
+    description:
+      "Retrieval-Augmented Generation chatbot answering context-aware questions from scraped LinkedIn posts and technical articles.",
+    longDescription: `### Architecture Overview
+A full-stack RAG application built with React and Vite on the frontend and Node.js with Express on the backend. 
+
+### RAG Pipeline
+The platform ingests, parses, and embeds scraped LinkedIn technical articles and posts using VoyageAI embeddings into Pinecone vector storage. User queries are matched against the vector space with metadata filtering, formatted into grounded context prompts, and passed to Google Gemini 2.5 Flash for rapid, verified responses. Query histories and session states are stored in Neon Serverless Postgres.`,
+    stack: [
+      "React",
+      "Vite",
+      "Node.js",
+      "Express.js",
+      "Neon Postgres",
+      "Pinecone",
+      "VoyageAI",
+      "Gemini API",
+    ],
+  },
+  {
+    slug: "mern-skill-system-antigravity",
+    title: "MERN Autonomous Skill System",
+    tag: "AI Agent Framework",
+    date: "2025-11",
+    category: "vibe-coded",
+    featured: true,
+    description:
+      "Autonomous MERN development skill system designed for ingestion by AI agent environments with self-correction logic.",
+    longDescription: `### Architecture Overview
+A structured skill system and agent execution framework tailored for full-stack MERN application engineering. 
+
+### Agentic Capabilities
+Includes intent classification engines, automated task decomposition matrices, rigorous code quality gates, and iterative self-correction loops. Enables AI coding agents to autonomously scaffold database schemas, construct REST APIs, wire React state management, and verify test suites with minimal human intervention.`,
+    stack: [
+      "MERN Stack",
+      "AI Agents",
+      "TypeScript",
+      "Node.js",
+      "Prompt Engineering",
+      "Self-Correction Engine",
+    ],
+  },
+  {
+    slug: "chat-with-documents",
+    title: "Chat with Documents (RAG Assistant)",
+    tag: "Vector Search",
+    date: "2025-10",
+    category: "vibe-coded",
+    description:
+      "AI-powered document assistant allowing users to upload PDFs and ask context-aware questions via vector search.",
+    longDescription: `### Architecture Overview
+A lightweight document query assistant built for rapid PDF analysis. Parses document uploads into semantic passages, computes dense vector embeddings, and executes vector similarity search to retrieve relevant source excerpts for grounded LLM answer completions.`,
+    stack: [
+      "React",
+      "Node.js",
+      "RAG",
+      "Vector Search",
+      "LLMs",
+      "Express.js",
+    ],
+  },
+  {
+    slug: "ai-document-processing-platform",
+    title: "AI Document Processing Platform",
+    tag: "AI Pipeline",
+    date: "2025-09",
+    category: "vibe-coded",
+    description:
+      "Enterprise platform for document ingestion, structural parsing, embedding generation, and AI-powered search.",
+    longDescription: `### Architecture Overview
+An end-to-end document processing pipeline built to handle batch document ingestion. Extracts clean structural text from messy documents, executes automated metadata indexing, generates vector embeddings, and organizes files into vector databases for intelligent semantic search and question answering.`,
+    stack: [
+      "Node.js",
+      "Python",
+      "Vector DB",
+      "LLMs",
+      "Embeddings",
+      "REST APIs",
+    ],
   },
 ];

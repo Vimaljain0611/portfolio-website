@@ -4,7 +4,7 @@ import type { MetadataRoute } from "next";
 import { projects } from "@/data/projects";
 
 const BASE_URL =
-  process.env.NEXT_PUBLIC_BASE_URL ?? "https://yourname.dev";
+  process.env.NEXT_PUBLIC_BASE_URL ?? "https://vimaljain.site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // Static public routes

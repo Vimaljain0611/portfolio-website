@@ -9,13 +9,13 @@ export const experience: Experience[] = [
   // ── Tech ────────────────────────────────────────────────────────────────────
   {
     category: "tech",
-    role: "Software Developer / Engineer",
-    org: "WebOsmotic Pvt. Ltd.",
-    period: "Jun 2021 – Present",
+    role: "Software Developer",
+    org: "Webosmotic Pvt. Ltd.",
+    period: "Jun 2021 – Sep 2026",
     summary:
-      "Architecting and delivering enterprise web applications and AI-driven platforms using React, Node.js, Express, MongoDB, and RAG.",
+      "Architected and delivered scalable web applications, enterprise platforms, real-time backend systems, and AI/RAG solutions across healthcare, edtech, and SaaS domains.",
     details:
-      "Hands-on full-stack development, system design, REST API architecture, real-time messaging, and LLM/RAG integration across healthcare, analytics, edtech, and enterprise scheduling products.",
+      "Progressed from Angular and D3.js data visualization into React, Node.js backend services, system design, and AI-enabled product engineering. Designed REST APIs, multi-tenant data isolation, JWT authentication, RBAC, and real-time messaging with Socket.io and Redis. Implemented end-to-end RAG pipelines (schema-aware chunking, VoyageAI, Pinecone, Gemini, Deepgram). Coordinated backend delivery across 4 interns, conducted code reviews, and partnered directly with clients to translate business requirements into technical solutions.",
   },
   {
     category: "tech",
@@ -23,9 +23,9 @@ export const experience: Experience[] = [
     org: "Coreangle",
     period: "Dec 2020 – Jun 2021",
     summary:
-      "Frontend web development, UI component building, and team collaboration.",
+      "Contributed to frontend web development, UI component building, and agile team workflows.",
     details:
-      "Contributed to client web applications focusing on problem solving, UI layouts, CSS, and component integration within agile project teams.",
+      "Built responsive UI components, resolved layout and browser compatibility issues, and collaborated with senior engineers on client web application deliverables.",
   },
 
   // ── Business ────────────────────────────────────────────────────────────────

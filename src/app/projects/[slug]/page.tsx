@@ -31,6 +31,115 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
+function renderInlineFormatting(text: string): React.ReactNode {
+  const parts = text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g);
+  return parts.map((part, idx) => {
+    if (part.startsWith("**") && part.endsWith("**")) {
+      return (
+        <strong key={idx} className="text-paper font-semibold">
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    if (part.startsWith("`") && part.endsWith("`")) {
+      return (
+        <code
+          key={idx}
+          className="font-mono text-xs bg-ink-soft/80 border border-ink-soft px-1.5 py-0.5 rounded text-signal"
+        >
+          {part.slice(1, -1)}
+        </code>
+      );
+    }
+    return part;
+  });
+}
+
+function renderMarkdownContent(content: string): React.ReactNode[] {
+  const lines = content.split("\n");
+  const elements: React.ReactNode[] = [];
+  let inCodeBlock = false;
+  let codeBuffer: string[] = [];
+
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    const trimmed = line.trim();
+
+    if (trimmed.startsWith("```")) {
+      if (inCodeBlock) {
+        elements.push(
+          <pre
+            key={`code-${i}`}
+            className="font-mono text-xs bg-ink-soft/50 border border-ink-soft rounded-lg p-3.5 my-3 text-signal/90 overflow-x-auto leading-relaxed shadow-inner"
+          >
+            <code>{codeBuffer.join("\n")}</code>
+          </pre>
+        );
+        codeBuffer = [];
+        inCodeBlock = false;
+      } else {
+        inCodeBlock = true;
+        codeBuffer = [];
+      }
+      continue;
+    }
+
+    if (inCodeBlock) {
+      codeBuffer.push(line);
+      continue;
+    }
+
+    if (!trimmed) continue;
+
+    if (trimmed.startsWith("### ")) {
+      elements.push(
+        <h3
+          key={`h3-${i}`}
+          className="font-display text-lg sm:text-xl text-paper font-semibold pt-5 pb-1 border-b border-ink-soft/40 mb-2"
+        >
+          {trimmed.replace(/^###\s+/, "")}
+        </h3>
+      );
+    } else if (trimmed.startsWith("#### ")) {
+      elements.push(
+        <h4
+          key={`h4-${i}`}
+          className="font-display text-base text-paper font-medium pt-2 pb-0.5"
+        >
+          {trimmed.replace(/^####\s+/, "")}
+        </h4>
+      );
+    } else if (trimmed.startsWith("> ")) {
+      elements.push(
+        <div
+          key={`quote-${i}`}
+          className="border-l-2 border-signal/60 bg-signal/5 pl-3.5 py-2 my-2 rounded-r text-muted text-xs sm:text-sm leading-relaxed"
+        >
+          {renderInlineFormatting(trimmed.replace(/^>\s+/, ""))}
+        </div>
+      );
+    } else if (trimmed.startsWith("• ") || trimmed.startsWith("- ")) {
+      elements.push(
+        <div
+          key={`li-${i}`}
+          className="flex items-start gap-2 pl-2 text-muted text-sm leading-relaxed"
+        >
+          <span className="text-signal shrink-0 mt-0.5 font-bold">•</span>
+          <span>{renderInlineFormatting(trimmed.replace(/^[•\-]\s+/, ""))}</span>
+        </div>
+      );
+    } else {
+      elements.push(
+        <p key={`p-${i}`} className="text-muted text-sm leading-relaxed">
+          {renderInlineFormatting(trimmed)}
+        </p>
+      );
+    }
+  }
+
+  return elements;
+}
+
 export default function ProjectDetailPage({ params }: Props) {
   const project = projects.find((p) => p.slug === params.slug);
   if (!project) notFound();
@@ -73,29 +182,7 @@ export default function ProjectDetailPage({ params }: Props) {
 
           {project.longDescription && (
             <div className="mb-8 space-y-3">
-              {project.longDescription.split("\n").filter(Boolean).map((line, i) => {
-                const trimmed = line.trim();
-                if (trimmed.startsWith("### ")) {
-                  return (
-                    <h3 key={i} className="font-display text-lg text-paper font-semibold pt-4 pb-1">
-                      {trimmed.replace(/^###\s+/, "")}
-                    </h3>
-                  );
-                }
-                if (trimmed.startsWith("• ") || trimmed.startsWith("- ")) {
-                  return (
-                    <div key={i} className="flex items-start gap-2 pl-2 text-muted text-sm leading-relaxed">
-                      <span className="text-signal shrink-0">•</span>
-                      <span>{trimmed.replace(/^[•\-]\s+/, "")}</span>
-                    </div>
-                  );
-                }
-                return (
-                  <p key={i} className="text-muted text-sm leading-relaxed">
-                    {trimmed}
-                  </p>
-                );
-              })}
+              {renderMarkdownContent(project.longDescription)}
             </div>
           )}
 

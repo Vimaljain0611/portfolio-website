@@ -11,6 +11,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/showcase", "/showcase/"],
       },
     ],
-    sitemap: `${process.env.NEXT_PUBLIC_BASE_URL ?? "https://yourname.dev"}/sitemap.xml`,
+    sitemap: `${process.env.NEXT_PUBLIC_BASE_URL ?? "https://vimaljain.site"}/sitemap.xml`,
   };
 }

@@ -150,13 +150,13 @@ function buildConfirmationEmail(name: string, email: string, message: string, ad
       <div style="border-top:1px solid #e5e7eb;padding-top:24px;">
         <p style="color:#6b7280;font-size:14px;margin:0 0 4px 0;">Best regards,</p>
         <p style="color:#111827;font-size:20px;font-weight:800;margin:0 0 2px 0;letter-spacing:-0.5px;">Vimal Jain</p>
-        <p style="color:#6b7280;font-size:13px;margin:0 0 20px 0;">React · MERN Stack · AI Developer &nbsp;|&nbsp; Surat, India</p>
+        <p style="color:#6b7280;font-size:13px;margin:0 0 20px 0;">Full-Stack Software Engineer · Node.js · MERN · AI &nbsp;|&nbsp; Surat, Gujarat, India</p>
         <div>
-          <a href="https://github.com/vimalj0611"
+          <a href="https://github.com/Vimaljain0611"
              style="display:inline-block;background:#111827;color:#ffffff;text-decoration:none;padding:9px 18px;border-radius:7px;font-size:12px;font-weight:700;margin-right:10px;">
             ⌨&nbsp;GitHub
           </a>
-          <a href="https://in.linkedin.com/in/vimal-jain-dev/"
+          <a href="https://www.linkedin.com/in/vimal-jain-dev/"
              style="display:inline-block;background:#0a66c2;color:#ffffff;text-decoration:none;padding:9px 18px;border-radius:7px;font-size:12px;font-weight:700;margin-right:10px;">
             in&nbsp;LinkedIn
           </a>
