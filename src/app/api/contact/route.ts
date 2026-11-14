@@ -55,7 +55,7 @@ function buildAdminEmail(name: string, email: string, message: string, adminEmai
 
     <!-- Gradient Header -->
     <div style="background:linear-gradient(135deg,#059669 0%,#0284c7 100%);padding:28px 32px 24px;">
-      <p style="color:rgba(255,255,255,0.65);font-family:monospace;font-size:11px;letter-spacing:2.5px;text-transform:uppercase;margin:0 0 6px 0;">portfolio.vimaljain.dev</p>
+      <p style="color:rgba(255,255,255,0.65);font-family:monospace;font-size:11px;letter-spacing:2.5px;text-transform:uppercase;margin:0 0 6px 0;">vimaljain.site</p>
       <h1 style="color:#ffffff;margin:0;font-size:22px;font-weight:700;letter-spacing:-0.3px;">📬 New Inquiry Received</h1>
     </div>
 
@@ -172,7 +172,7 @@ function buildConfirmationEmail(name: string, email: string, message: string, ad
     <div style="background:#f9fafb;border-top:1px solid #e5e7eb;padding:16px 32px;text-align:center;">
       <p style="color:#9ca3af;font-size:12px;margin:0;">
         You're receiving this because you submitted the contact form at
-        <a href="https://vimaljain.dev" style="color:#059669;text-decoration:none;">vimaljain.dev</a>
+        <a href="https://vimaljain.site" style="color:#059669;text-decoration:none;">vimaljain.site</a>
       </p>
     </div>
   </div>

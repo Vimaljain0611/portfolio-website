@@ -141,8 +141,13 @@ function renderMarkdownContent(content: string): React.ReactNode[] {
 }
 
 export default function ProjectDetailPage({ params }: Props) {
-  const project = projects.find((p) => p.slug === params.slug);
-  if (!project) notFound();
+  const currentIndex = projects.findIndex((p) => p.slug === params.slug);
+  if (currentIndex === -1) notFound();
+
+  const project = projects[currentIndex];
+  const prevProject = currentIndex > 0 ? projects[currentIndex - 1] : null;
+  const nextProject =
+    currentIndex < projects.length - 1 ? projects[currentIndex + 1] : null;
 
   return (
     <PublicLayout>
@@ -217,6 +222,32 @@ export default function ProjectDetailPage({ params }: Props) {
               >
                 View Repo ↗
               </a>
+            )}
+          </div>
+
+          {/* Project pagination bar */}
+          <div className="flex items-center justify-between gap-4 pt-8 mt-10 border-t border-ink-soft/40 font-mono text-xs text-muted">
+            {prevProject ? (
+              <Link
+                href={`/projects/${prevProject.slug}`}
+                className="hover:text-signal transition-colors duration-200 flex items-center gap-1.5 border border-ink-soft px-3 py-1.5 rounded bg-ink-soft/30 max-w-[48%] truncate"
+              >
+                <span className="shrink-0">←</span>
+                <span className="truncate">{prevProject.title}</span>
+              </Link>
+            ) : (
+              <div />
+            )}
+            {nextProject ? (
+              <Link
+                href={`/projects/${nextProject.slug}`}
+                className="hover:text-signal transition-colors duration-200 flex items-center gap-1.5 border border-ink-soft px-3 py-1.5 rounded bg-ink-soft/30 max-w-[48%] truncate ml-auto"
+              >
+                <span className="truncate">{nextProject.title}</span>
+                <span className="shrink-0">→</span>
+              </Link>
+            ) : (
+              <div />
             )}
           </div>
         </Container>

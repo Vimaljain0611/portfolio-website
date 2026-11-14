@@ -73,6 +73,38 @@ const themeScript = `
   })();
 `;
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  jobTitle: "Full-Stack Software Engineer",
+  url: "https://vimaljain.site",
+  sameAs: [
+    profile.socials.github,
+    profile.socials.linkedin,
+  ].filter(Boolean),
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Surat",
+    addressRegion: "Gujarat",
+    addressCountry: "IN",
+  },
+  knowsAbout: [
+    "Full-Stack Development",
+    "Node.js",
+    "React",
+    "MERN Stack",
+    "TypeScript",
+    "Python",
+    "FastAPI",
+    "Retrieval-Augmented Generation (RAG)",
+    "System Design & Architecture",
+    "MongoDB",
+    "Redis",
+    "Socket.io",
+  ],
+};
+
 export default function RootLayout({
   children,
 }: {
@@ -85,6 +117,10 @@ export default function RootLayout({
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
       </head>
       <body className="bg-ink text-paper font-sans min-h-screen flex flex-col transition-colors duration-200">
         {/* No Navbar/Footer here — public pages use <PublicLayout>,
