@@ -96,7 +96,6 @@ Express.js REST API Layer (Node.js & TypeScript)
     date: "2025-12",
     category: "work",
     featured: true,
-    repoUrl: "https://github.com/Vimaljain0611/Higher-Edu-Pro-Chatbot",
     description:
       "End-to-end RAG-powered higher education conversational assistant with schema-aware chunking, vector retrieval, voice streaming, and WordPress embedding.",
     longDescription: `### Problem Statement
@@ -265,7 +264,6 @@ Presenter (PowerPoint / Google Slides)         Audience Participants (Mobile / W
     tag: "Enterprise Analytics",
     date: "2025-04",
     category: "work",
-    repoUrl: "https://github.com/Vimaljain0611/syncfusion-task",
     description:
       "Enterprise progress tracking and KPI management system with a reusable date/time engine, D3.js visualizations, and consolidated API architecture.",
     longDescription: `### Problem Statement
@@ -397,7 +395,6 @@ Doctor Portal (Desktop Vue 3)           IDEL Nurse Field App (Mobile PWA)
     tag: "Microservice",
     date: "2024-05",
     category: "work",
-    repoUrl: "https://github.com/Vimaljain0611/pdf-worker",
     description:
       "Stateless Node.js microservice converting dynamic HTML, MathJax/LaTeX mathematical formulas, dynamic charts, and large documents into publication-grade PDFs.",
     longDescription: `### Problem Statement
@@ -688,7 +685,7 @@ Redis Store (ioredis) ──▶ Automatic Zero-Config In-Memory Fallback
     title: "PDF Summarization Platform",
     tag: "GenAI Platform",
     date: "2026-02",
-    category: "vibe-coded",
+    category: "personal",
     featured: true,
     description:
       "Distributed document processing platform handling up to 1,000 PDFs using hierarchical map-reduce AI summarization.",
@@ -739,7 +736,7 @@ The system polls financial news and price feeds via Finnhub API, performs techni
     title: "RAG LinkedIn & Article Chatbot",
     tag: "RAG / GenAI",
     date: "2025-12",
-    category: "vibe-coded",
+    category: "personal",
     featured: true,
     description:
       "Retrieval-Augmented Generation chatbot answering context-aware questions from scraped LinkedIn posts and technical articles.",
@@ -787,7 +784,7 @@ Includes intent classification engines, automated task decomposition matrices, r
     title: "Chat with Documents (RAG Assistant)",
     tag: "Vector Search",
     date: "2025-10",
-    category: "vibe-coded",
+    category: "personal",
     description:
       "AI-powered document assistant allowing users to upload PDFs and ask context-aware questions via vector search.",
     longDescription: `### Architecture Overview
@@ -806,7 +803,7 @@ A lightweight document query assistant built for rapid PDF analysis. Parses docu
     title: "AI Document Processing Platform",
     tag: "AI Pipeline",
     date: "2025-09",
-    category: "vibe-coded",
+    category: "personal",
     description:
       "Enterprise platform for document ingestion, structural parsing, embedding generation, and AI-powered search.",
     longDescription: `### Architecture Overview

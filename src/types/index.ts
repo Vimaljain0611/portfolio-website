@@ -5,7 +5,7 @@
 // ─── Projects ────────────────────────────────────────────────────────────────
 
 /** v2: category for the filter bar on /projects */
-export type ProjectCategory = "work" | "personal" | "vibe-coded";
+export type ProjectCategory = "work" | "personal";
 
 export interface Project {
   /** URL-safe unique identifier, used as the [slug] route param */
@@ -30,7 +30,7 @@ export interface Project {
   image?: string;
   /** If true, card gets a "featured" highlight treatment on the home page teaser */
   featured?: boolean;
-  /** v2: drives the filter bar on /projects — "work" | "personal" | "vibe-coded" */
+  /** v2: drives the filter bar on /projects — "work" | "personal" */
   category?: ProjectCategory;
 }
 

@@ -16,7 +16,6 @@ const FILTER_OPTIONS = [
   { value: "all", label: "All" },
   { value: "work", label: "Work" },
   { value: "personal", label: "Personal" },
-  { value: "vibe-coded", label: "Vibe-coded" },
 ];
 
 interface FilterableProjectGridProps {
