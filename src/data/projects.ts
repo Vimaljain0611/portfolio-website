@@ -652,7 +652,7 @@ AI summarization workloads are orchestrated via a Python FastAPI microservice ut
     title: "Stock Watchlist & AI Alert System",
     tag: "FinTech AI",
     date: "2026-01",
-    category: "vibe-coded",
+    category: "personal",
     description:
       "AI-driven stock tracker with per-ticker job processing, technical analysis, LLM sentiment scoring, and Telegram alerts.",
     longDescription: `### Architecture Overview
@@ -701,7 +701,7 @@ The platform ingests, parses, and embeds scraped LinkedIn technical articles and
     title: "MERN Autonomous Skill System",
     tag: "AI Agent Framework",
     date: "2025-11",
-    category: "vibe-coded",
+    category: "personal",
     featured: true,
     description:
       "Autonomous MERN development skill system designed for ingestion by AI agent environments with self-correction logic.",
