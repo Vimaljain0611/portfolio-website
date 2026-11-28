@@ -196,8 +196,8 @@ Token Streaming Response (Server-Sent Events)
     ],
   },
   {
-    slug: "pubble",
-    title: "Pubble – Real-Time Collaboration Platform",
+    slug: "bubble",
+    title: "Bubble – Real-Time Collaboration Platform",
     tag: "Real-Time Collaboration",
     date: "2023-12",
     category: "work",
@@ -205,7 +205,7 @@ Token Streaming Response (Server-Sent Events)
     description:
       "Real-time audience engagement platform integrating interactive polling, live commentary, and synchronized presentation workflows with Google Slides and Microsoft PowerPoint.",
     longDescription: `### Problem Statement
-Live presentations often suffer from one-way communication where presenters speak to passive audiences. Pubble was designed to transform presentations into interactive, two-way collaborative experiences by embedding real-time polling, live Q&A, audience commentary, and voting directly inside Google Slides and Microsoft PowerPoint workflows.
+Live presentations often suffer from one-way communication where presenters speak to passive audiences. Bubble was designed to transform presentations into interactive, two-way collaborative experiences by embedding real-time polling, live Q&A, audience commentary, and voting directly inside Google Slides and Microsoft PowerPoint workflows.
 
 ### System Architecture & Third-Party Integrations
 The platform bridges presentation desktop and web runtimes with an event-driven real-time backend:

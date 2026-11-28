@@ -21,7 +21,7 @@ What I bring:
 • Backend Architecture & System Design: Multi-tenant SaaS architectures, REST API design, JWT authentication, RBAC authorization matrices, Redis caching, worker queues (BullMQ/workerpool), and PM2 cluster management.
 • End-to-End AI & RAG Engineering: Production RAG pipeline implementation over structured CSV and PDF documents, dense vector retrieval, retrieval tracing, context deduplication, and low-latency LLM streaming.
 • Technical Leadership & Collaboration: Coordinated backend delivery across 4 interns with code reviews, task breakdown, and architectural guidance. Partnered directly with international clients to translate complex business workflows into reliable software specifications.
-• Real-Time Systems: Architecting event-driven WebSocket and Socket.io pipelines for live presentation polling (Pubble), enterprise progress management (ProgressMaker), and company-isolated multi-tenant notifications.
+• Real-Time Systems: Architecting event-driven WebSocket and Socket.io pipelines for live presentation polling (Bubble), enterprise progress management (ProgressMaker), and company-isolated multi-tenant notifications.
 • Domain Breadth: Shipped robust solutions across Healthcare Coordination (Althenia), Medical Scheduling (Iyuga), EdTech Conversational AI (Higher Education Pro), Enterprise Analytics (ProgressMaker), and Document Processing Microservices.
 
 Seeking Full-Stack Developer, Backend Engineer, or AI/RAG Engineering roles to design and ship scalable, reliable, and high-impact products.`,
